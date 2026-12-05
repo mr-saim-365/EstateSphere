@@ -1,0 +1,678 @@
+{
+ "t-skyline": {
+  "id": "t-skyline",
+  "layout": "apartment",
+  "start": "living",
+  "scenes": [
+   {
+    "id": "living",
+    "name": "Living room",
+    "short": "Living",
+    "view": -1.5708,
+    "type": "living",
+    "plan": {
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "h": 5
+    },
+    "size": "6 \u00d7 5 m",
+    "area": 30,
+    "hotspots": [
+     {
+      "target": "kitchen",
+      "label": "Kitchen & dining",
+      "yaw": 1.5708,
+      "pitch": -0.1813
+     },
+     {
+      "target": "master",
+      "label": "Master bedroom",
+      "yaw": 2.744,
+      "pitch": -0.2001
+     },
+     {
+      "target": "bedroom2",
+      "label": "Second bedroom",
+      "yaw": 2.3512,
+      "pitch": -0.1536
+     }
+    ]
+   },
+   {
+    "id": "kitchen",
+    "name": "Kitchen & dining",
+    "short": "Kitchen",
+    "view": 0.0,
+    "type": "kitchen",
+    "plan": {
+     "x": 6,
+     "y": 0,
+     "w": 4.5,
+     "h": 5
+    },
+    "size": "4.5 \u00d7 5 m",
+    "area": 22.5,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Living room",
+      "yaw": -1.5708,
+      "pitch": -0.2397
+     }
+    ]
+   },
+   {
+    "id": "master",
+    "name": "Master bedroom",
+    "short": "Master bed",
+    "view": -1.5708,
+    "type": "bedroom",
+    "plan": {
+     "x": 0,
+     "y": 5,
+     "w": 5,
+     "h": 4.5
+    },
+    "size": "5 \u00d7 4.5 m",
+    "area": 22.5,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Living room",
+      "yaw": 0.6032,
+      "pitch": -0.1986
+     }
+    ]
+   },
+   {
+    "id": "bedroom2",
+    "name": "Second bedroom",
+    "short": "Bed 2",
+    "view": 3.1416,
+    "type": "bedroom",
+    "plan": {
+     "x": 5,
+     "y": 5,
+     "w": 3.2,
+     "h": 4.5
+    },
+    "size": "3.2 \u00d7 4.5 m",
+    "area": 14.4,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Living room",
+      "yaw": -0.4457,
+      "pitch": -0.2171
+     },
+     {
+      "target": "bath",
+      "label": "Bathroom",
+      "yaw": 0.8791,
+      "pitch": -0.2588
+     }
+    ]
+   },
+   {
+    "id": "bath",
+    "name": "Bathroom",
+    "short": "Bath",
+    "view": 3.1416,
+    "type": "bath",
+    "plan": {
+     "x": 8.2,
+     "y": 5,
+     "w": 2.3,
+     "h": 4.5
+    },
+    "size": "2.3 \u00d7 4.5 m",
+    "area": 10.3,
+    "hotspots": [
+     {
+      "target": "bedroom2",
+      "label": "Second bedroom",
+      "yaw": -0.7148,
+      "pitch": -0.3038
+     }
+    ]
+   }
+  ]
+ },
+ "t-garden": {
+  "id": "t-garden",
+  "layout": "house",
+  "start": "drawing",
+  "scenes": [
+   {
+    "id": "drawing",
+    "name": "Drawing room",
+    "short": "Drawing",
+    "view": 0.0,
+    "type": "drawing",
+    "plan": {
+     "x": 0,
+     "y": 0,
+     "w": 5,
+     "h": 5.5
+    },
+    "size": "5 \u00d7 5.5 m",
+    "area": 27.5,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Family lounge",
+      "yaw": 1.5708,
+      "pitch": -0.2166
+     },
+     {
+      "target": "master",
+      "label": "Master bedroom",
+      "yaw": 2.6283,
+      "pitch": -0.1725
+     }
+    ]
+   },
+   {
+    "id": "living",
+    "name": "Family lounge",
+    "short": "Living",
+    "view": 0.0,
+    "type": "living",
+    "plan": {
+     "x": 5,
+     "y": 0,
+     "w": 6.5,
+     "h": 5.5
+    },
+    "size": "6.5 \u00d7 5.5 m",
+    "area": 35.8,
+    "hotspots": [
+     {
+      "target": "drawing",
+      "label": "Drawing room",
+      "yaw": -1.5708,
+      "pitch": -0.1676
+     },
+     {
+      "target": "kitchen",
+      "label": "Kitchen",
+      "yaw": 1.494,
+      "pitch": -0.1672
+     },
+     {
+      "target": "bedroom2",
+      "label": "Bedroom 2",
+      "yaw": -2.8585,
+      "pitch": -0.1897
+     },
+     {
+      "target": "bath",
+      "label": "Master bath",
+      "yaw": 2.3939,
+      "pitch": -0.1456
+     }
+    ]
+   },
+   {
+    "id": "kitchen",
+    "name": "Kitchen",
+    "short": "Kitchen",
+    "view": 1.5708,
+    "type": "kitchen",
+    "plan": {
+     "x": 11.5,
+     "y": 0,
+     "w": 4.5,
+     "h": 5.5
+    },
+    "size": "4.5 \u00d7 5.5 m",
+    "area": 24.8,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Family lounge",
+      "yaw": -1.4601,
+      "pitch": -0.2383
+     },
+     {
+      "target": "bedroom3",
+      "label": "Bedroom 3",
+      "yaw": 2.8923,
+      "pitch": -0.1914
+     }
+    ]
+   },
+   {
+    "id": "master",
+    "name": "Master bedroom",
+    "short": "Master bed",
+    "view": 3.1416,
+    "type": "bedroom",
+    "plan": {
+     "x": 0,
+     "y": 5.5,
+     "w": 5.5,
+     "h": 5
+    },
+    "size": "5.5 \u00d7 5 m",
+    "area": 27.5,
+    "hotspots": [
+     {
+      "target": "drawing",
+      "label": "Drawing room",
+      "yaw": 0.4795,
+      "pitch": -0.1928
+     }
+    ]
+   },
+   {
+    "id": "bedroom2",
+    "name": "Bedroom 2",
+    "short": "Bed 2",
+    "view": 3.1416,
+    "type": "bedroom",
+    "plan": {
+     "x": 5.5,
+     "y": 5.5,
+     "w": 4.5,
+     "h": 5
+    },
+    "size": "4.5 \u00d7 5 m",
+    "area": 22.5,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Family lounge",
+      "yaw": -0.1194,
+      "pitch": -0.2151
+     }
+    ]
+   },
+   {
+    "id": "bath",
+    "name": "Master bath",
+    "short": "Bath",
+    "view": 3.1416,
+    "type": "bath",
+    "plan": {
+     "x": 10,
+     "y": 5.5,
+     "w": 3,
+     "h": 5
+    },
+    "size": "3 \u00d7 5 m",
+    "area": 15,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Family lounge",
+      "yaw": -0.273,
+      "pitch": -0.2088
+     }
+    ]
+   },
+   {
+    "id": "bedroom3",
+    "name": "Bedroom 3",
+    "short": "Bed 3",
+    "view": 1.5708,
+    "type": "bedroom",
+    "plan": {
+     "x": 13,
+     "y": 5.5,
+     "w": 3,
+     "h": 5
+    },
+    "size": "3 \u00d7 5 m",
+    "area": 15,
+    "hotspots": [
+     {
+      "target": "kitchen",
+      "label": "Kitchen",
+      "yaw": -0.02,
+      "pitch": -0.2165
+     }
+    ]
+   }
+  ]
+ },
+ "t-marina": {
+  "id": "t-marina",
+  "layout": "apartment",
+  "start": "living",
+  "scenes": [
+   {
+    "id": "living",
+    "name": "Living room",
+    "short": "Living",
+    "view": -1.5708,
+    "type": "living",
+    "plan": {
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "h": 5
+    },
+    "size": "6 \u00d7 5 m",
+    "area": 30,
+    "hotspots": [
+     {
+      "target": "kitchen",
+      "label": "Kitchen & dining",
+      "yaw": 1.5708,
+      "pitch": -0.1813
+     },
+     {
+      "target": "master",
+      "label": "Master bedroom",
+      "yaw": 2.744,
+      "pitch": -0.2001
+     },
+     {
+      "target": "bedroom2",
+      "label": "Second bedroom",
+      "yaw": 2.3512,
+      "pitch": -0.1536
+     }
+    ]
+   },
+   {
+    "id": "kitchen",
+    "name": "Kitchen & dining",
+    "short": "Kitchen",
+    "view": 0.0,
+    "type": "kitchen",
+    "plan": {
+     "x": 6,
+     "y": 0,
+     "w": 4.5,
+     "h": 5
+    },
+    "size": "4.5 \u00d7 5 m",
+    "area": 22.5,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Living room",
+      "yaw": -1.5708,
+      "pitch": -0.2397
+     }
+    ]
+   },
+   {
+    "id": "master",
+    "name": "Master bedroom",
+    "short": "Master bed",
+    "view": -1.5708,
+    "type": "bedroom",
+    "plan": {
+     "x": 0,
+     "y": 5,
+     "w": 5,
+     "h": 4.5
+    },
+    "size": "5 \u00d7 4.5 m",
+    "area": 22.5,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Living room",
+      "yaw": 0.6032,
+      "pitch": -0.1986
+     }
+    ]
+   },
+   {
+    "id": "bedroom2",
+    "name": "Second bedroom",
+    "short": "Bed 2",
+    "view": 3.1416,
+    "type": "bedroom",
+    "plan": {
+     "x": 5,
+     "y": 5,
+     "w": 3.2,
+     "h": 4.5
+    },
+    "size": "3.2 \u00d7 4.5 m",
+    "area": 14.4,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Living room",
+      "yaw": -0.4457,
+      "pitch": -0.2171
+     },
+     {
+      "target": "bath",
+      "label": "Bathroom",
+      "yaw": 0.8791,
+      "pitch": -0.2588
+     }
+    ]
+   },
+   {
+    "id": "bath",
+    "name": "Bathroom",
+    "short": "Bath",
+    "view": 3.1416,
+    "type": "bath",
+    "plan": {
+     "x": 8.2,
+     "y": 5,
+     "w": 2.3,
+     "h": 4.5
+    },
+    "size": "2.3 \u00d7 4.5 m",
+    "area": 10.3,
+    "hotspots": [
+     {
+      "target": "bedroom2",
+      "label": "Second bedroom",
+      "yaw": -0.7148,
+      "pitch": -0.3038
+     }
+    ]
+   }
+  ]
+ },
+ "t-oakwood": {
+  "id": "t-oakwood",
+  "layout": "house",
+  "start": "drawing",
+  "scenes": [
+   {
+    "id": "drawing",
+    "name": "Drawing room",
+    "short": "Drawing",
+    "view": 0.0,
+    "type": "drawing",
+    "plan": {
+     "x": 0,
+     "y": 0,
+     "w": 5,
+     "h": 5.5
+    },
+    "size": "5 \u00d7 5.5 m",
+    "area": 27.5,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Family lounge",
+      "yaw": 1.5708,
+      "pitch": -0.2166
+     },
+     {
+      "target": "master",
+      "label": "Master bedroom",
+      "yaw": 2.6283,
+      "pitch": -0.1725
+     }
+    ]
+   },
+   {
+    "id": "living",
+    "name": "Family lounge",
+    "short": "Living",
+    "view": 0.0,
+    "type": "living",
+    "plan": {
+     "x": 5,
+     "y": 0,
+     "w": 6.5,
+     "h": 5.5
+    },
+    "size": "6.5 \u00d7 5.5 m",
+    "area": 35.8,
+    "hotspots": [
+     {
+      "target": "drawing",
+      "label": "Drawing room",
+      "yaw": -1.5708,
+      "pitch": -0.1676
+     },
+     {
+      "target": "kitchen",
+      "label": "Kitchen",
+      "yaw": 1.494,
+      "pitch": -0.1672
+     },
+     {
+      "target": "bedroom2",
+      "label": "Bedroom 2",
+      "yaw": -2.8585,
+      "pitch": -0.1897
+     },
+     {
+      "target": "bath",
+      "label": "Master bath",
+      "yaw": 2.3939,
+      "pitch": -0.1456
+     }
+    ]
+   },
+   {
+    "id": "kitchen",
+    "name": "Kitchen",
+    "short": "Kitchen",
+    "view": 1.5708,
+    "type": "kitchen",
+    "plan": {
+     "x": 11.5,
+     "y": 0,
+     "w": 4.5,
+     "h": 5.5
+    },
+    "size": "4.5 \u00d7 5.5 m",
+    "area": 24.8,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Family lounge",
+      "yaw": -1.4601,
+      "pitch": -0.2383
+     },
+     {
+      "target": "bedroom3",
+      "label": "Bedroom 3",
+      "yaw": 2.8923,
+      "pitch": -0.1914
+     }
+    ]
+   },
+   {
+    "id": "master",
+    "name": "Master bedroom",
+    "short": "Master bed",
+    "view": 3.1416,
+    "type": "bedroom",
+    "plan": {
+     "x": 0,
+     "y": 5.5,
+     "w": 5.5,
+     "h": 5
+    },
+    "size": "5.5 \u00d7 5 m",
+    "area": 27.5,
+    "hotspots": [
+     {
+      "target": "drawing",
+      "label": "Drawing room",
+      "yaw": 0.4795,
+      "pitch": -0.1928
+     }
+    ]
+   },
+   {
+    "id": "bedroom2",
+    "name": "Bedroom 2",
+    "short": "Bed 2",
+    "view": 3.1416,
+    "type": "bedroom",
+    "plan": {
+     "x": 5.5,
+     "y": 5.5,
+     "w": 4.5,
+     "h": 5
+    },
+    "size": "4.5 \u00d7 5 m",
+    "area": 22.5,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Family lounge",
+      "yaw": -0.1194,
+      "pitch": -0.2151
+     }
+    ]
+   },
+   {
+    "id": "bath",
+    "name": "Master bath",
+    "short": "Bath",
+    "view": 3.1416,
+    "type": "bath",
+    "plan": {
+     "x": 10,
+     "y": 5.5,
+     "w": 3,
+     "h": 5
+    },
+    "size": "3 \u00d7 5 m",
+    "area": 15,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Family lounge",
+      "yaw": -0.273,
+      "pitch": -0.2088
+     }
+    ]
+   },
+   {
+    "id": "bedroom3",
+    "name": "Bedroom 3",
+    "short": "Bed 3",
+    "view": 1.5708,
+    "type": "bedroom",
+    "plan": {
+     "x": 13,
+     "y": 5.5,
+     "w": 3,
+     "h": 5
+    },
+    "size": "3 \u00d7 5 m",
+    "area": 15,
+    "hotspots": [
+     {
+      "target": "kitchen",
+      "label": "Kitchen",
+      "yaw": -0.02,
+      "pitch": -0.2165
+     }
+    ]
+   }
+  ]
+ }
+}
