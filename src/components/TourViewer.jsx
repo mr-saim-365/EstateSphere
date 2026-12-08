@@ -38,7 +38,8 @@ export default function TourViewer({ listing, initialRoom, onClose, onAsk, onBoo
   const [progress, setProgress] = useState(8)
   const [visited, setVisited] = useState([startId])
   const [rotating, setRotating] = useState(!reduceMotion())
-  const [planOpen, setPlanOpen] = useState(() => window.innerWidth >= 768)
+  const hasPlan = tour.scenes.every((s) => s.plan)
+  const [planOpen, setPlanOpen] = useState(() => hasPlan && window.innerWidth >= 768)
   const [ended, setEnded] = useState(false)
   const [nudge, setNudge] = useState(false)
   const [nudged, setNudged] = useState(false)
@@ -70,7 +71,7 @@ export default function TourViewer({ listing, initialRoom, onClose, onAsk, onBoo
       anchor: 'center left',
       data: { target: h.target },
     }))
-    list.push({
+    if (s.size) list.push({
       id: 'info',
       position: { yaw: s.hotspots[0] ? s.hotspots[0].yaw + Math.PI : 0, pitch: -0.75 },
       html: '<div class="infopoint" aria-label="Room details">i</div>',
@@ -266,7 +267,7 @@ export default function TourViewer({ listing, initialRoom, onClose, onAsk, onBoo
       {/* Bottom: floor plan, room strip, controls */}
       <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/60 to-transparent pt-16 pb-[max(12px,env(safe-area-inset-bottom))]">
         <div className="flex items-end gap-4 px-4 sm:px-6">
-          {planOpen && (
+          {hasPlan && planOpen && (
             <div className="hidden sm:block w-56 shrink-0 rounded-xl bg-[#0e2329]/80 backdrop-blur p-3 border border-white/10">
               <div className="flex items-center justify-between mb-2">
                 <p className="text-sm font-semibold">Floor plan</p>
@@ -293,7 +294,7 @@ export default function TourViewer({ listing, initialRoom, onClose, onAsk, onBoo
               <button className="btn btn-sm bg-ink/70 text-white hover:bg-ink" onClick={() => step(1)} aria-label="Next room"><ChevronRight className="h-4 w-4" /></button>
             </div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <button onClick={() => setPlanOpen((o) => !o)} className="hidden sm:inline-flex btn btn-sm bg-ink/70 text-white hover:bg-ink" aria-pressed={planOpen}><MapIcon className="h-4 w-4" />Floor plan</button>
+              {hasPlan && <button onClick={() => setPlanOpen((o) => !o)} className="hidden sm:inline-flex btn btn-sm bg-ink/70 text-white hover:bg-ink" aria-pressed={planOpen}><MapIcon className="h-4 w-4" />Floor plan</button>}
               <button onClick={toggleRotate} className="btn btn-sm bg-ink/70 text-white hover:bg-ink" aria-pressed={rotating}>{rotating ? <Pause className="h-4 w-4" /> : <RotateCw className="h-4 w-4" />}{rotating ? 'Pause' : 'Auto-rotate'}</button>
               {gyroOk && <button onClick={() => gyro.current.toggle()} className="btn btn-sm bg-ink/70 text-white hover:bg-ink" aria-pressed={gyroOn}><Smartphone className="h-4 w-4" />{gyroOn ? 'Motion on' : 'Look by moving phone'}</button>}
               <button onClick={toggleFs} className="hidden sm:inline-flex btn btn-sm bg-ink/70 text-white hover:bg-ink">{fs ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}{fs ? 'Exit full screen' : 'Full screen'}</button>

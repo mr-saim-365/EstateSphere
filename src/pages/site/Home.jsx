@@ -23,7 +23,7 @@ export default function Home() {
       {/* Hero: a real room you can look around */}
       <section className="relative">
         <div className="relative h-[72vh] min-h-[520px] max-h-[780px] overflow-hidden bg-ink">
-          <Suspense fallback={<img src="/media/t-skyline/photo-living.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />}><HeroPano src="/media/t-skyline/living.jpg" poster="/media/t-skyline/photo-living.jpg" yaw={-0.9} /></Suspense>
+          <Suspense fallback={<img src="/media/t-city/poster-living.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />}><HeroPano src="/media/t-city/living.jpg" poster="/media/t-city/poster-living.jpg" yaw={0} /></Suspense>
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(14,35,41,.82)_0%,rgba(14,35,41,.45)_45%,rgba(14,35,41,0)_75%)]" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[rgba(14,35,41,.6)] to-transparent" />
           <div className="wrap relative h-full flex flex-col justify-end pb-24 sm:pb-28 pointer-events-none">

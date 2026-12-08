@@ -674,5 +674,252 @@
     ]
    }
   ]
+ },
+ "t-city": {
+  "id": "t-city",
+  "layout": "photo",
+  "start": "living",
+  "scenes": [
+   {
+    "id": "living",
+    "name": "Living room",
+    "short": "Living",
+    "view": 0.0,
+    "hotspots": [
+     {
+      "target": "foyer",
+      "label": "Entrance hall",
+      "yaw": -1.9548,
+      "pitch": -0.0698
+     },
+     {
+      "target": "dining",
+      "label": "Dining room",
+      "yaw": -3.0718,
+      "pitch": -0.0873
+     }
+    ],
+    "type": "room"
+   },
+   {
+    "id": "foyer",
+    "name": "Entrance hall",
+    "short": "Hall",
+    "view": 0.3491,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Living room",
+      "yaw": 0.5585,
+      "pitch": -0.1047
+     },
+     {
+      "target": "drawing",
+      "label": "Drawing room",
+      "yaw": -3.002,
+      "pitch": -0.0698
+     },
+     {
+      "target": "bed1",
+      "label": "Upstairs: master bedroom",
+      "yaw": 2.2166,
+      "pitch": -0.0698
+     },
+     {
+      "target": "street1",
+      "label": "Front door to the street",
+      "yaw": 0.0,
+      "pitch": -0.0698
+     }
+    ],
+    "type": "room"
+   },
+   {
+    "id": "drawing",
+    "name": "Drawing room",
+    "short": "Drawing",
+    "view": 0.0,
+    "hotspots": [
+     {
+      "target": "foyer",
+      "label": "Entrance hall",
+      "yaw": 2.0595,
+      "pitch": -0.0698
+     },
+     {
+      "target": "bed2",
+      "label": "Guest bedroom",
+      "yaw": -2.4086,
+      "pitch": -0.1047
+     }
+    ],
+    "type": "room"
+   },
+   {
+    "id": "dining",
+    "name": "Dining room",
+    "short": "Dining",
+    "view": -0.1745,
+    "hotspots": [
+     {
+      "target": "living",
+      "label": "Living room",
+      "yaw": 1.885,
+      "pitch": -0.0698
+     },
+     {
+      "target": "kitchen",
+      "label": "Kitchen",
+      "yaw": -0.8378,
+      "pitch": -0.0698
+     }
+    ],
+    "type": "room"
+   },
+   {
+    "id": "kitchen",
+    "name": "Kitchen",
+    "short": "Kitchen",
+    "view": -0.3491,
+    "hotspots": [
+     {
+      "target": "dining",
+      "label": "Dining room",
+      "yaw": -1.6755,
+      "pitch": -0.1047
+     }
+    ],
+    "type": "room"
+   },
+   {
+    "id": "bed1",
+    "name": "Master bedroom",
+    "short": "Master bed",
+    "view": 0.0,
+    "hotspots": [
+     {
+      "target": "bath1",
+      "label": "En-suite bathroom",
+      "yaw": -0.8727,
+      "pitch": -0.0873
+     },
+     {
+      "target": "foyer",
+      "label": "Stairs down to the hall",
+      "yaw": -2.1817,
+      "pitch": -0.1047
+     }
+    ],
+    "type": "room"
+   },
+   {
+    "id": "bath1",
+    "name": "Master bathroom",
+    "short": "Master bath",
+    "view": 0.1745,
+    "hotspots": [
+     {
+      "target": "bed1",
+      "label": "Master bedroom",
+      "yaw": -0.2094,
+      "pitch": -0.1396
+     }
+    ],
+    "type": "room"
+   },
+   {
+    "id": "bed2",
+    "name": "Guest bedroom",
+    "short": "Guest bed",
+    "view": -0.6981,
+    "hotspots": [
+     {
+      "target": "bath2",
+      "label": "Guest bathroom",
+      "yaw": 0.3491,
+      "pitch": -0.1047
+     },
+     {
+      "target": "drawing",
+      "label": "Drawing room",
+      "yaw": 2.8623,
+      "pitch": -0.1047
+     }
+    ],
+    "type": "room"
+   },
+   {
+    "id": "bath2",
+    "name": "Guest bathroom",
+    "short": "Guest bath",
+    "view": 0.0,
+    "hotspots": [
+     {
+      "target": "bed2",
+      "label": "Guest bedroom",
+      "yaw": -1.8326,
+      "pitch": -0.1396
+     }
+    ],
+    "type": "room"
+   },
+   {
+    "id": "street1",
+    "name": "Street outside",
+    "short": "Street",
+    "view": 0.0,
+    "hotspots": [
+     {
+      "target": "foyer",
+      "label": "Enter the building",
+      "yaw": -1.6581,
+      "pitch": -0.0698
+     },
+     {
+      "target": "street2",
+      "label": "Walk up the street",
+      "yaw": 0.0,
+      "pitch": -0.1745
+     }
+    ],
+    "type": "room"
+   },
+   {
+    "id": "street2",
+    "name": "Up the street",
+    "short": "Street 2",
+    "view": 0.0,
+    "hotspots": [
+     {
+      "target": "street3",
+      "label": "Walk to the corner",
+      "yaw": 0.0,
+      "pitch": -0.1745
+     },
+     {
+      "target": "street1",
+      "label": "Back to the entrance",
+      "yaw": 3.1416,
+      "pitch": -0.1745
+     }
+    ],
+    "type": "room"
+   },
+   {
+    "id": "street3",
+    "name": "Street corner",
+    "short": "Corner",
+    "view": 0.0,
+    "hotspots": [
+     {
+      "target": "street2",
+      "label": "Walk back",
+      "yaw": 3.1416,
+      "pitch": -0.1745
+     }
+    ],
+    "type": "room"
+   }
+  ]
  }
 }

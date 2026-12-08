@@ -52,6 +52,7 @@ export default function Property() {
   }
   const agent = agentById(l.agentId)
   const tour = l.tourId ? getTour(l.tourId) : null
+  const hasPlan = !!tour && tour.scenes.every((s) => s.plan)
   const similar = listings.filter((x) => x.id !== l.id && (x.city === l.city || x.type === l.type) && x.purpose === l.purpose).slice(0, 4)
 
   const openTour = () => setTourOpen(true)
@@ -104,7 +105,7 @@ export default function Property() {
       <div className="wrap mt-6">
         <div className="flex gap-1 mb-3" role="tablist" aria-label="Media">
           <TabBtn on={galleryTab === 'photos'} onClick={() => setGalleryTab('photos')}><Images className="h-4 w-4" />Photos ({l.images.length + 1})</TabBtn>
-          {tour && <TabBtn on={galleryTab === 'plan'} onClick={() => setGalleryTab('plan')}><LayoutPanelTop className="h-4 w-4" />Floor plan</TabBtn>}
+          {hasPlan && <TabBtn on={galleryTab === 'plan'} onClick={() => setGalleryTab('plan')}><LayoutPanelTop className="h-4 w-4" />Floor plan</TabBtn>}
         </div>
         {galleryTab === 'photos' ? (
           <Gallery l={l} onOpen={setLightbox} onTour={openTour} onAskTour={askTour} />
@@ -153,7 +154,7 @@ export default function Property() {
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                   <h2 id="tour-h" className="text-3xl sm:text-4xl font-semibold">Explore this home in 3D</h2>
-                  <p className="mt-2 max-w-lg text-white/80">{tour.scenes.length} rooms, a floor plan you can tap and room sizes at every step. Works on a phone, a computer or a VR headset.</p>
+                  <p className="mt-2 max-w-lg text-white/80">{hasPlan ? `${tour.scenes.length} rooms, a floor plan you can tap and room sizes at every step.` : `${tour.scenes.length} places to stand, from the street outside to every room.`} Works on a phone, a computer or a VR headset.</p>
                   <button onClick={openTour} className="btn btn-tour mt-5 h-12 px-6 text-base"><Icon360 />Enter virtual tour</button>
                 </div>
               </div>
@@ -169,7 +170,7 @@ export default function Property() {
           </section>
 
           {/* 7. Floor plans */}
-          {tour && (
+          {hasPlan && (
             <section aria-labelledby="plan-h">
               <div className="flex items-end justify-between gap-3">
                 <h2 id="plan-h" className="text-2xl font-semibold">Floor plan</h2>
