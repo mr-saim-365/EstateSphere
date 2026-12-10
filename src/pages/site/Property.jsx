@@ -71,6 +71,9 @@ export default function Property() {
 
   return (
     <div className="pb-28 lg:pb-10">
+      {l.status === 'Draft' && (
+        <div className="bg-brass/15 border-b border-brass/30"><p className="wrap py-2.5 text-[15px]"><strong>Draft preview.</strong> Visitors cannot find this listing until it is published from the back office.</p></div>
+      )}
       {/* 1. Header */}
       <div className="wrap pt-6">
         <nav aria-label="Breadcrumb" className="text-sm text-slate">

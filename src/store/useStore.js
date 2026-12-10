@@ -2,7 +2,7 @@ const srcLabel = (s) => (/^[A-Z0-9]{2}/.test(s) ? s : s.toLowerCase())
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { makeSeed } from '../data/seedLeads'
-import { listingById, listings } from '../data/listings'
+import { listingById, listings, registerCustomListings } from '../data/listings'
 import { agents } from '../data/agents'
 import { uid } from '../lib/format'
 
@@ -23,6 +23,7 @@ function initial() {
     tourActivity: {}, // listingId -> { opened, rooms: [{id,name,seconds}], totalSeconds, actions }
     tourRequests: [],
     statusOverrides: {},
+    customListings: [], // listings created in the back office
     session: null, // { role: 'Manager' | 'Agent', agentId }
     toasts: [],
   }
@@ -160,7 +161,7 @@ export const useStore = create(
         get().updateLead(id, {
           firstReplyAt: l.firstReplyAt || now(),
           stage: l.stage === 'New' ? 'Contacted' : l.stage,
-        }, { kind: 'message', text: `${channel} sent: “${text.length > 120 ? text.slice(0, 117) + '…' : text}”` })
+        }, { kind: 'message', text: `${channel} message: “${text.length > 120 ? text.slice(0, 117) + '…' : text}”` })
       },
 
       addNote: (id, text) => get().updateLead(id, {}, { kind: 'note', text }),
@@ -170,6 +171,21 @@ export const useStore = create(
       reassign: (id, agentId) => get().updateLead(id, { agentId }, { kind: 'note', text: `Reassigned to ${agents.find((a) => a.id === agentId)?.name}` }),
 
       setViewing: (vid, patch) => set((s) => ({ viewings: s.viewings.map((v) => (v.id === vid ? { ...v, ...patch } : v)) })),
+
+      // ---- listings created in the back office (SAL-22)
+      addListing: (listing) => {
+        const next = [...get().customListings, listing]
+        if (!fitsStorage({ ...get(), customListings: next })) return false
+        set({ customListings: next })
+        return true
+      },
+      updateListing: (id, patch) => {
+        const next = get().customListings.map((l) => (l.id === id ? { ...l, ...patch } : l))
+        if (!fitsStorage({ ...get(), customListings: next })) return false
+        set({ customListings: next })
+        return true
+      },
+      deleteListing: (id) => set((s) => ({ customListings: s.customListings.filter((l) => l.id !== id) })),
 
       setListingStatus: (id, status) => set((s) => ({ statusOverrides: { ...s.statusOverrides, [id]: status } })),
 
@@ -191,6 +207,19 @@ export const useStore = create(
     },
   ),
 )
+
+// Browser storage holds about 5 MB; photos are the heavy part. Refuse a save that would not fit instead of failing silently.
+function fitsStorage(state) {
+  try {
+    const { toasts, ...rest } = state
+    const size = JSON.stringify(Object.fromEntries(Object.entries(rest).filter(([, v]) => typeof v !== 'function'))).length
+    return size < 4_400_000
+  } catch { return false }
+}
+
+// keep the shared listings array in step with the store (on load and after every change)
+registerCustomListings(useStore.getState().customListings)
+useStore.subscribe((s, prev) => { if (s.customListings !== prev.customListings) registerCustomListings(s.customListings) })
 
 export const useListing = (l) => {
   const status = useStore((s) => s.statusOverrides[l?.id])

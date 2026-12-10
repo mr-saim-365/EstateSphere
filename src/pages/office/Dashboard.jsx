@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Plus, Upload, AlertTriangle, CalendarDays, Inbox as InboxIcon, ListChecks, Clock3 } from 'lucide-react'
+import { Plus, Upload, Download, AlertTriangle, CalendarDays, Inbox as InboxIcon, ListChecks, Clock3 } from 'lucide-react'
 import clsx from 'clsx'
 import { useStore } from '../../store/useStore'
 import { useVisibleLeads } from './OfficeLayout'
@@ -12,6 +12,7 @@ import { listingById, listings } from '../../data/listings'
 import { agentById, agents } from '../../data/agents'
 import { Avatar, AiLabel, EmptyState, Modal, Field, Icon360 } from '../../components/ui'
 import { ago, fmtTime, pkr, priceLabel } from '../../lib/format'
+import { buildXlsx } from '../../lib/xlsx'
 
 export function Dashboard() {
   const leads = useVisibleLeads()
@@ -184,9 +185,56 @@ export function Inbox() {
     rows.forEach((r) => { if (col(r, 'name') && col(r, 'phone')) { createLead({ name: col(r, 'name'), phone: col(r, 'phone'), email: col(r, 'email'), message: col(r, 'message'), source: 'Import', agentId: session.role === 'Agent' ? session.agentId : undefined }); n++ } })
     toast(n ? `Imported ${n} lead${n > 1 ? 's' : ''}. Duplicates were merged into existing contacts.` : 'No rows imported. The file needs name and phone columns.', n ? 'ok' : 'warn')
   }
-  const sample = () => {
-    const blob = new Blob(['name,phone,email,message\nAli Raza,+92 300 555 0101,ali@example.com,Looking for 10 marla in Bahria\nSara Javed,+92 321 555 0202,,Wants 2-bed rent in Gulberg\n'], { type: 'text/csv' })
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'leads-sample.csv'; a.click()
+  /** Exports exactly the leads shown in the table (current filters applied) as an Excel file. */
+  const exportExcel = () => {
+    const firstReply = (l) => {
+      const start = new Date(l.createdAt).getTime()
+      if (l.firstReplyAt) return `${Math.round((new Date(l.firstReplyAt) - start) / 60000)} min`
+      const m = Math.round((Date.now() - start) / 60000)
+      return `Waiting ${m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h` : `${Math.floor(m / 1440)} d`}`
+    }
+    const dt = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '')
+    const columns = [
+      ['Lead ID', (l) => l.id],
+      ['Name', (l) => l.name],
+      ['Phone', (l) => l.phone],
+      ['Email', (l) => l.email],
+      ['Received', (l) => dt(l.createdAt)],
+      ['Interested in', (l) => listingById(l.listingId)?.title || ''],
+      ['Listing ref', (l) => l.listingId || ''],
+      ['Asking price', (l) => (listingById(l.listingId) ? priceLabel(listingById(l.listingId)) : '')],
+      ['Budget (PKR)', (l) => l.budget || ''],
+      ['3D tour rooms viewed', (l) => (l.tour?.opened ? l.tour.rooms.length : '')],
+      ['3D tour time (min)', (l) => (l.tour?.opened ? Math.round(l.tour.totalSeconds / 60) : '')],
+      ['Source', (l) => l.source],
+      ['Score', (l) => scoreLead(l).label],
+      ['Score reason', (l) => scoreLead(l).reason],
+      ['First reply', firstReply],
+      ['Stage', (l) => l.stage],
+      ['Lost reason', (l) => l.lostReason || ''],
+      ['Agent', (l) => agentById(l.agentId)?.name || ''],
+      ['Preferred contact', (l) => l.preferredContact || ''],
+      ['Timeline', (l) => l.requirements?.timeline || ''],
+      ['Last activity', (l) => dt(l.lastActivityAt)],
+      ['Message', (l) => l.message || ''],
+    ]
+    // Real .xlsx (not CSV) so the header can be bold. Built in the browser, no extra package needed.
+    const meta = {
+      Name: { width: 22 }, Phone: { width: 18 }, Email: { width: 28 }, Received: { width: 20 }, 'Interested in': { width: 36, wrap: true },
+      'Budget (PKR)': { width: 16, type: 'number' }, '3D tour rooms viewed': { type: 'number' }, '3D tour time (min)': { type: 'number' },
+      'Score reason': { width: 48, wrap: true }, Agent: { width: 20 }, 'Last activity': { width: 20 }, Message: { width: 60, wrap: true },
+    }
+    const blob = buildXlsx({
+      sheetName: 'Leads',
+      columns: columns.map(([h]) => ({ header: h, ...meta[h] })),
+      rows: list.map((l) => columns.map(([, f]) => f(l))),
+    })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = `estatesphere-leads-${new Date().toISOString().slice(0, 10)}.xlsx`
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+    toast(`Downloaded ${list.length} lead${list.length === 1 ? '' : 's'}.`)
   }
 
   return (
@@ -200,7 +248,7 @@ export function Inbox() {
         <StatusMenu variant="field" prefix="Source" label="Filter by source" value={source} onChange={setSource} options={filterOptions('All', sources)} />
         {session.role !== 'Agent' && <StatusMenu variant="field" prefix="Agent" label="Filter by agent" value={agent} onChange={setAgent} options={filterOptions('Everyone', agents.map((a) => ({ value: a.id, label: a.name, avatar: <Avatar agent={a} size={22} /> })))} />}
         <button onClick={() => setOnlyNew((x) => !x)} aria-pressed={onlyNew} className={clsx('chip h-9 border', onlyNew ? 'border-ink bg-white font-semibold' : 'border-transparent')}>Waiting for first reply</button>
-        <button onClick={sample} className="ml-auto text-sm text-slate underline underline-offset-2">Download a sample CSV</button>
+        <button onClick={exportExcel} disabled={!list.length} className="ml-auto btn btn-outline btn-sm"><Download className="h-4 w-4" />Download Excel</button>
       </div>
       {list.length === 0 ? <EmptyState icon={InboxIcon} title="No leads match" text="Change the filters or add a lead." /> : (
         <div className="card overflow-hidden">

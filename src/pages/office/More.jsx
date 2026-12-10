@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { CalendarDays, Video, Users, Check, X, Plus, Trophy } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { CalendarDays, Video, Users, Check, X, Plus, Trophy, Pencil, Trash2 } from 'lucide-react'
 import clsx from 'clsx'
 import { useStore } from '../../store/useStore'
 import { useVisibleLeads } from './OfficeLayout'
@@ -110,23 +110,27 @@ export function ListingsAdmin() {
   const setStatus = useStore((s) => s.setListingStatus)
   const toast = useStore((s) => s.toast)
   const leads = useStore((s) => s.leads)
+  useStore((s) => s.customListings) // re-render when a listing is added, edited or deleted
+  const deleteListing = useStore((s) => s.deleteListing)
+  const navigate = useNavigate()
   const [q, setQ] = useState('')
-  const list = listings.filter((l) => (session.role !== 'Agent' || l.agentId === session.agentId) && `${l.title} ${l.area} ${l.id}`.toLowerCase().includes(q.toLowerCase()))
+  const [del, setDel] = useState(null)
+  const list = [...listings.filter((l) => l.custom).reverse(), ...listings.filter((l) => !l.custom)].filter((l) => (session.role !== 'Agent' || l.agentId === session.agentId) && `${l.title} ${l.area} ${l.id}`.toLowerCase().includes(q.toLowerCase()))
   return (
     <>
       <PageTitle title="Listings" text="Status changes appear on the public website straight away.">
-        <button className="btn btn-primary" onClick={() => toast('The guided New listing form with the AI writer is the next build step.', 'warn')}><Plus className="h-5 w-5" />New listing</button>
+        <Link to="/office/listings/new" className="btn btn-primary"><Plus className="h-5 w-5" />New listing</Link>
       </PageTitle>
       <input className="field max-w-sm mb-4" placeholder="Search by title, area or reference" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search listings" />
       <div className="card overflow-x-auto">
-        <table className="w-full min-w-[820px] text-[15px]">
-          <thead className="bg-mist/60 text-left text-sm text-slate"><tr><th className="font-medium px-4 py-3">Property</th><th className="font-medium px-4 py-3">Price</th><th className="font-medium px-4 py-3">Tour</th><th className="font-medium px-4 py-3">Leads</th><th className="font-medium px-4 py-3">Agent</th><th className="font-medium px-4 py-3">Status</th></tr></thead>
+        <table className="w-full min-w-[920px] text-[15px]">
+          <thead className="bg-mist/60 text-left text-sm text-slate"><tr><th className="font-medium px-4 py-3">Property</th><th className="font-medium px-4 py-3">Price</th><th className="font-medium px-4 py-3">Tour</th><th className="font-medium px-4 py-3">Leads</th><th className="font-medium px-4 py-3">Agent</th><th className="font-medium px-4 py-3">Status</th><th className="px-4 py-3"><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {list.map((l) => {
               const status = overrides[l.id] || l.status
               return (
                 <tr key={l.id} className="border-t border-line">
-                  <td className="px-4 py-3"><div className="flex items-center gap-3"><img src={l.cover} alt="" className="h-12 w-16 rounded-lg object-cover" /><span><Link to={`/property/${l.slug}`} target="_blank" className="font-semibold hover:underline">{l.title}</Link><span className="block text-sm text-slate">{l.id}, {l.area}</span></span></div></td>
+                  <td className="px-4 py-3"><div className="flex items-center gap-3"><img src={l.cover} alt="" className="h-12 w-16 rounded-lg object-cover" /><span><Link to={`/property/${l.slug}`} target="_blank" className="font-semibold hover:underline">{l.title}</Link><span className="block text-sm text-slate">{l.id}, {l.area}{l.custom && <span className="ml-2 inline-flex rounded bg-brass/15 px-1.5 text-xs font-semibold text-brass-dark">Added here</span>}</span></span></div></td>
                   <td className="num px-4 py-3">{priceLabel(l)}</td>
                   <td className="px-4 py-3">{l.tourId ? <span className="inline-flex items-center gap-1 text-sm font-semibold text-brass-dark"><Icon360 className="h-4 w-4" />Linked</span> : <span className="text-sm text-slate">None</span>}</td>
                   <td className="num px-4 py-3">{leads.filter((x) => x.listingId === l.id).length}</td>
@@ -135,12 +139,28 @@ export function ListingsAdmin() {
                     <StatusMenu label={`Status of ${l.title}`} value={status} options={optionsFor(l)}
                       onChange={(v) => { setStatus(l.id, v); toast(`${l.title} is now ${v.toLowerCase()}.`) }} />
                   </td>
+                  <td className="px-4 py-3 text-right whitespace-nowrap">
+                    {l.custom ? (
+                      <>
+                        <button className="btn btn-ghost btn-sm" onClick={() => navigate(`/office/listings/${l.id}/edit`)}><Pencil className="h-4 w-4" />Edit</button>
+                        <button className="btn btn-ghost btn-sm text-bad" onClick={() => setDel(l)} aria-label={`Delete ${l.title}`}><Trash2 className="h-4 w-4" /></button>
+                      </>
+                    ) : <span className="text-xs text-slate">Sample listing</span>}
+                  </td>
                 </tr>
               )
             })}
           </tbody>
         </table>
       </div>
+      {!list.length && <div className="mt-4"><EmptyState title="No listings match" text="Change the search, or add a new listing." /></div>}
+      <Modal open={!!del} onClose={() => setDel(null)} title="Delete this listing?">
+        <p className="text-[15px]"><strong>{del?.title}</strong> will be removed from the website and the back office. Leads that asked about it are kept. This cannot be undone.</p>
+        <div className="mt-6 flex gap-2">
+          <button className="btn btn-outline flex-1" onClick={() => setDel(null)}>Keep it</button>
+          <button className="btn flex-1 bg-bad text-white hover:bg-bad/90" onClick={() => { deleteListing(del.id); toast(`${del.title} deleted.`); setDel(null) }}>Delete listing</button>
+        </div>
+      </Modal>
     </>
   )
 }

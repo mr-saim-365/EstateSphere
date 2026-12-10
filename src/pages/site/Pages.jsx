@@ -355,7 +355,14 @@ export function Guides() {
                 <p className="mt-2 text-slate leading-relaxed">{a.blurb} Average asking price {a.avgSale}.</p>
                 <Link to={`/search?city=${a.city}&q=${encodeURIComponent(a.query.q)}`} className="btn btn-outline btn-sm mt-4">All properties in {a.name}</Link>
               </div>
-              <div className="grid gap-6 sm:grid-cols-2 content-start">{here.slice(0, 2).map((l) => <PropertyCard key={l.id} listing={l} showCompare={false} />)}</div>
+              {here.length === 0 ? (
+                <EmptyState title={`No listings in ${a.name} right now`} text="Save a search and we will email you when one is listed." action={<Link to={`/search?city=${a.city}`} className="btn btn-primary">See all of {a.city}</Link>} />
+              ) : here.length === 1 ? (
+                // A single listing takes the full width (photo on top, details below), so no empty column is left.
+                <PropertyCard listing={here[0]} layout="wide" showCompare={false} />
+              ) : (
+                <div className="grid gap-6 sm:grid-cols-2 content-start">{here.slice(0, 2).map((l) => <PropertyCard key={l.id} listing={l} showCompare={false} />)}</div>
+              )}
             </section>
           )
         })}

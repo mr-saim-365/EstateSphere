@@ -8,6 +8,7 @@ import Concierge from './Concierge'
 import { CookieBanner } from '../pages/site/Pages'
 
 const NAV = [
+  { to: '/', label: 'Home', exact: true },
   { to: '/search?purpose=sale', label: 'Buy', match: 'sale' },
   { to: '/search?purpose=rent', label: 'Rent', match: 'rent' },
   { to: '/sell', label: 'Sell' },
@@ -26,6 +27,7 @@ export default function SiteLayout() {
 
   const isActive = (n) => {
     if (n.match) return loc.pathname === '/search' && new URLSearchParams(loc.search).get('purpose') === n.match
+    if (n.exact) return loc.pathname === n.to
     return loc.pathname.startsWith(n.to)
   }
 

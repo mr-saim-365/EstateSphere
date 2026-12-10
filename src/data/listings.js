@@ -243,6 +243,13 @@ export const listings = [
   },
 ]
 
+// Listings created in the back office (kept in the demo store) are appended to this same array,
+// so every page that imports `listings` sees them without further changes.
+const BASE_COUNT = listings.length
+export function registerCustomListings(custom) {
+  listings.splice(BASE_COUNT, listings.length - BASE_COUNT, ...custom)
+}
+
 /** Best interior shot for a listing: a real photo when the owner supplied them, otherwise the rendered living room. */
 export const interiorPhoto = (l) => (l.realPhotos ? l.cover : l.tourId ? `${M}/${l.tourId}/photo-${l.type === 'House' ? 'drawing' : 'living'}.jpg` : l.images[0])
 

@@ -37,10 +37,11 @@ export default function PropertyCard({ listing, layout = 'grid', showCompare = t
   const inCompare = useStore((s) => s.compare.includes(l.id))
   const toggleCompare = useStore((s) => s.toggleCompare)
   const list = layout === 'list'
+  const wide = layout === 'wide' // full-width card: photo across the top, details below, fills its container's height
   return (
-    <article className={clsx('group relative card overflow-hidden hover:shadow-lift transition-shadow', list && 'sm:flex')}>
-      <div className={clsx('relative overflow-hidden bg-mist', list ? 'sm:w-[42%] shrink-0 aspect-[4/3] sm:aspect-auto' : 'aspect-[4/3]')}>
-        <img src={l.cover} alt={`${l.title}, ${l.area}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+    <article className={clsx('group relative card overflow-hidden hover:shadow-lift transition-shadow', list && 'sm:flex', wide && 'flex flex-col h-full')}>
+      <div className={clsx('relative overflow-hidden bg-mist', list ? 'sm:w-[42%] shrink-0 aspect-[4/3] sm:aspect-auto' : wide ? 'aspect-[16/10] sm:aspect-auto sm:flex-1 sm:min-h-[260px]' : 'aspect-[4/3]')}>
+        <img src={l.cover} alt={`${l.title}, ${l.area}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {l.tourId && <span className="inline-flex items-center gap-1.5 rounded-md bg-ink/85 text-white px-2 h-7 text-xs font-semibold backdrop-blur"><Icon360 className="h-4 w-4 text-brass-light" />3D tour</span>}
           {l.status !== 'Available' && <span className="rounded-md bg-white"><StatusBadge status={l.status} /></span>}

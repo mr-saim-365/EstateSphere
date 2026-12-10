@@ -14,6 +14,7 @@ const Pipeline = lazy(() => import('./pages/office/Pipeline'))
 const LeadProfile = lazy(() => import('./pages/office/LeadProfile'))
 const Viewings = lazy(() => import('./pages/office/More').then((m) => ({ default: m.Viewings })))
 const ListingsAdmin = lazy(() => import('./pages/office/More').then((m) => ({ default: m.ListingsAdmin })))
+const NewListing = lazy(() => import('./pages/office/NewListing'))
 const Performance = lazy(() => import('./pages/office/More').then((m) => ({ default: m.Performance })))
 
 export default function App() {
@@ -48,6 +49,8 @@ export default function App() {
         <Route path="leads/:id" element={<LeadProfile />} />
         <Route path="viewings" element={<Viewings />} />
         <Route path="listings" element={<ListingsAdmin />} />
+        <Route path="listings/new" element={<NewListing />} />
+        <Route path="listings/:id/edit" element={<NewListing key="edit" />} />
         <Route path="performance" element={<Performance />} />
       </Route>
     </Routes>
