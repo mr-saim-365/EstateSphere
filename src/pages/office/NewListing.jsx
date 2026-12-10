@@ -184,7 +184,7 @@ export default function NewListing() {
   }
 
   const fid = (k) => `nl-${k}`
-  const priceHint = num(f.price) ? `${pkr(num(f.price), { compact: f.purpose === 'sale' })}${f.purpose === 'rent' ? ' a month' : ''}` : f.purpose === 'rent' ? 'Monthly rent' : 'Full asking price'
+  const priceHint = num(f.price) ? `${pkr(num(f.price), { compact: f.purpose === 'sale', currency: 'PKR' })}${f.purpose === 'rent' ? ' a month' : ''}` : f.purpose === 'rent' ? 'Monthly rent' : 'Full asking price'
 
   return (
     <div className="max-w-5xl">
@@ -357,7 +357,7 @@ export default function NewListing() {
             <div className="overflow-hidden rounded-2xl border border-line">
               <div className="aspect-[4/3] bg-mist">{f.photos[0] ? <img src={f.photos[0]} alt="Cover photo" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-slate text-sm">No photo yet</div>}</div>
               <div className="p-4">
-                <p className="num font-display text-xl font-semibold">{num(f.price) ? `${pkr(num(f.price), { compact: f.purpose === 'sale' })}${f.purpose === 'rent' ? ' / month' : ''}` : '—'}</p>
+                <p className="num font-display text-xl font-semibold">{num(f.price) ? `${pkr(num(f.price), { compact: f.purpose === 'sale', currency: 'PKR' })}${f.purpose === 'rent' ? ' / month' : ''}` : '—'}</p>
                 <p className="font-semibold">{f.title || 'Untitled listing'}</p>
                 <p className="text-sm text-slate">{f.area}, {f.city}</p>
                 <p className="mt-1 text-sm text-slate">{[f.beds && `${f.beds} bed`, f.baths && `${f.baths} bath`, sizeLabel].filter(Boolean).join(', ')}</p>

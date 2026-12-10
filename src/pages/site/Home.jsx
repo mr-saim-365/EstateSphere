@@ -8,13 +8,15 @@ import { Avatar, Icon360 } from '../../components/ui'
 import { listings, interiorPhoto } from '../../data/listings'
 import { agents } from '../../data/agents'
 import { areas, testimonials, articles } from '../../data/content'
-import { priceLabel, fmtDate } from '../../lib/format'
+import { priceLabel, pkr, fmtDate } from '../../lib/format'
+import { useCurrency } from '../../context/CurrencyContext'
 import { useStore } from '../../store/useStore'
 import { usePageMeta } from '../../hooks/usePageMeta'
 
 const heroListing = listings[0]
 
 export default function Home() {
+  const { currency } = useCurrency()
   usePageMeta('EstateSphere: walk through it before you visit', 'Search homes, apartments, plots and offices in Lahore, Karachi and Islamabad, with 3D tours.')
   const featured = listings.filter((l) => l.featured && l.status !== 'Sold').slice(0, 6)
   const toured = listings.filter((l) => l.tourId)
@@ -83,7 +85,7 @@ export default function Home() {
                     <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-ink/85 to-transparent text-white">
                       <p className="text-sm text-white/80">{a.city}</p>
                       <h3 className="text-2xl font-semibold">{a.name}</h3>
-                      <p className="num mt-1 text-sm text-white/85">{count} {count === 1 ? 'listing' : 'listings'}, average {a.avgSale}</p>
+                      <p className="num mt-1 text-sm text-white/85">{count} {count === 1 ? 'listing' : 'listings'}, average {a.avgSalePkr ? pkr(a.avgSalePkr, { currency }) : a.avgSale}</p>
                     </div>
                   </div>
                   <p className="mt-3 text-slate leading-relaxed">{a.blurb}</p>
@@ -179,13 +181,14 @@ export default function Home() {
 }
 
 function TourTile({ l }) {
+  const { currency } = useCurrency()
   return (
     <li className="snap-start shrink-0 w-[82vw] sm:w-[380px]">
       <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink-soft">
         <img src={interiorPhoto(l)} alt={`Inside ${l.title}`} loading="lazy" className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-[1.03]" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-5">
-          <p className="num text-white/80 text-sm">{priceLabel(l)}</p>
+          <p className="num text-white/80 text-sm">{priceLabel(l, currency)}</p>
           <h3 className="text-xl font-semibold leading-snug">{l.title}</h3>
           <p className="text-sm text-white/75">{l.area}, {l.city}</p>
           <div className="mt-4 flex gap-2">

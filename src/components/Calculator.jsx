@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { pkr } from '../lib/format'
+import { useCurrency } from '../context/CurrencyContext'
 
 function Slider({ id, label, value, min, max, step, onChange, format }) {
   return (
@@ -22,6 +23,7 @@ export const monthlyPayment = (principal, ratePct, years) => {
 }
 
 export default function Calculator({ price: initial = 30000000, compact = false }) {
+  const { currency } = useCurrency()
   const [price, setPrice] = useState(initial)
   const [down, setDown] = useState(30)
   const [years, setYears] = useState(15)
@@ -32,18 +34,18 @@ export default function Calculator({ price: initial = 30000000, compact = false 
   return (
     <div className={compact ? 'grid gap-5' : 'grid gap-8 md:grid-cols-[1fr_320px]'}>
       <div className="space-y-5">
-        <Slider id="c-price" label="Property price" value={price} min={3000000} max={200000000} step={500000} onChange={setPrice} format={(v) => pkr(v)} />
-        <Slider id="c-down" label="Down payment" value={down} min={10} max={80} step={5} onChange={setDown} format={(v) => `${v}% (${pkr(price * v / 100)})`} />
+        <Slider id="c-price" label="Property price" value={price} min={3000000} max={200000000} step={500000} onChange={setPrice} format={(v) => pkr(v, { currency })} />
+        <Slider id="c-down" label="Down payment" value={down} min={10} max={80} step={5} onChange={setDown} format={(v) => `${v}% (${pkr(price * v / 100, { currency })})`} />
         <Slider id="c-years" label="Repayment period" value={years} min={3} max={25} step={1} onChange={setYears} format={(v) => `${v} years`} />
         <Slider id="c-rate" label="Profit or interest rate" value={rate} min={6} max={24} step={0.5} onChange={setRate} format={(v) => `${v}% a year`} />
       </div>
       <div className="rounded-2xl bg-ink text-white p-6 self-start">
         <p className="text-white/75">Estimated monthly instalment</p>
-        <p className="num mt-1 font-display text-3xl font-semibold">{pkr(Math.round(m), { compact: false })}</p>
+        <p className="num mt-1 font-display text-3xl font-semibold">{pkr(Math.round(m), { compact: false, currency })}</p>
         <dl className="mt-5 space-y-2 text-[15px]">
-          <div className="flex justify-between gap-3"><dt className="text-white/70">Financed amount</dt><dd className="num">{pkr(loan)}</dd></div>
-          <div className="flex justify-between gap-3"><dt className="text-white/70">Total repaid</dt><dd className="num">{pkr(m * years * 12)}</dd></div>
-          <div className="flex justify-between gap-3"><dt className="text-white/70">Household income needed</dt><dd className="num">{pkr(Math.round(income), { compact: false })} / mo</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-white/70">Financed amount</dt><dd className="num">{pkr(loan, { currency })}</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-white/70">Total repaid</dt><dd className="num">{pkr(m * years * 12, { currency })}</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-white/70">Household income needed</dt><dd className="num">{pkr(Math.round(income), { compact: false, currency })} / mo</dd></div>
         </dl>
         <p className="mt-5 text-xs text-white/60 leading-relaxed">An estimate only, assuming the instalment stays under 40% of household income. Banks set their own rates and limits.</p>
       </div>

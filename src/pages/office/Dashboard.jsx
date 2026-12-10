@@ -39,26 +39,39 @@ export function Dashboard() {
         <button className="btn btn-primary" onClick={() => setAdd(true)}><Plus className="h-5 w-5" />Add lead</button>
       </PageTitle>
 
-      <div className="grid gap-4 grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 min-w-0">
         <Kpi icon={InboxIcon} label="New leads waiting" value={newLeads.length} to="/office/inbox" tone={newLeads.length ? 'brass' : ''} />
         <Kpi icon={AlertTriangle} label="Overdue follow-ups" value={overdue.length} to="/office/pipeline" tone={overdue.length ? 'bad' : ''} />
         <Kpi icon={CalendarDays} label="Viewings today" value={todays.length} to="/office/viewings" />
         <Kpi icon={Clock3} label="Average first reply" value={`${avgReply} min`} to="/office/performance" />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-        <section className="card p-5" aria-labelledby="hot-h">
-          <div className="flex items-center justify-between gap-3"><h2 id="hot-h" className="text-lg font-semibold flex items-center gap-2">Hot leads <AiLabel>AI scored</AiLabel></h2><Link to="/office/inbox" className="text-sm font-semibold hover:underline">All leads</Link></div>
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] min-w-0">
+        <section className="card p-4 sm:p-5 min-w-0" aria-labelledby="hot-h">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <h2 id="hot-h" className="text-lg font-semibold flex items-center gap-2">Hot leads <AiLabel>AI scored</AiLabel></h2>
+            <Link to="/office/inbox" className="text-sm font-semibold hover:underline shrink-0">All leads</Link>
+          </div>
           {hot.length ? (
             <ul className="mt-3 divide-y divide-line">
               {hot.slice(0, 5).map((l) => {
                 const s = scoreLead(l)
                 return (
-                  <li key={l.id}>
-                    <Link to={`/office/leads/${l.id}`} className="flex items-start gap-3 py-3 hover:bg-mist/50 -mx-2 px-2 rounded-lg">
-                      <ScoreBadge lead={l} />
-                      <span className="min-w-0 flex-1"><span className="block font-semibold">{l.name}</span><span className="block text-sm text-slate truncate">{s.reason}</span></span>
-                      <SpeedToLead lead={l} compact />
+                  <li key={l.id} className="min-w-0">
+                    <Link
+                      to={`/office/leads/${l.id}`}
+                      className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 py-3.5 hover:bg-mist/50 -mx-2 px-2 rounded-lg transition-colors min-w-0"
+                    >
+                      <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
+                        <span className="shrink-0 pt-0.5"><ScoreBadge lead={l} /></span>
+                        <div className="min-w-0 flex-1">
+                          <span className="block font-semibold text-ink break-words">{l.name}</span>
+                          <span className="mt-0.5 block text-sm text-slate line-clamp-2 break-words">{s.reason}</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-end shrink-0 sm:pl-2">
+                        <SpeedToLead lead={l} compact />
+                      </div>
                     </Link>
                   </li>
                 )
@@ -67,17 +80,26 @@ export function Dashboard() {
           ) : <p className="mt-3 text-slate">No hot leads right now.</p>}
         </section>
 
-        <section className="card p-5" aria-labelledby="up-h">
-          <div className="flex items-center justify-between"><h2 id="up-h" className="text-lg font-semibold">Upcoming viewings</h2><Link to="/office/viewings" className="text-sm font-semibold hover:underline">Calendar</Link></div>
+        <section className="card p-4 sm:p-5 min-w-0" aria-labelledby="up-h">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <h2 id="up-h" className="text-lg font-semibold">Upcoming viewings</h2>
+            <Link to="/office/viewings" className="text-sm font-semibold hover:underline shrink-0">Calendar</Link>
+          </div>
           {upcoming.length ? (
-            <ul className="mt-3 space-y-2.5">
+            <ul className="mt-3 space-y-3">
               {upcoming.slice(0, 5).map((v) => {
                 const lead = leads.find((l) => l.id === v.leadId) || useStore.getState().leads.find((l) => l.id === v.leadId)
                 const lst = listingById(v.listingId)
                 return (
-                  <li key={v.id} className="flex gap-3">
-                    <div className="num w-14 shrink-0 rounded-lg bg-mist text-center py-1.5"><span className="block text-xs text-slate">{new Date(v.at).toLocaleDateString('en-GB', { weekday: 'short' })}</span><span className="block font-semibold">{fmtTime(v.at)}</span></div>
-                    <div className="min-w-0"><Link to={`/office/leads/${v.leadId}`} className="font-semibold hover:underline">{lead?.name}</Link><p className="text-sm text-slate truncate">{lst?.title}, {v.mode === 'video' ? 'video call' : 'in person'}</p></div>
+                  <li key={v.id} className="flex items-start gap-3 min-w-0">
+                    <div className="num w-14 shrink-0 rounded-lg bg-mist text-center py-1.5">
+                      <span className="block text-xs text-slate">{new Date(v.at).toLocaleDateString('en-GB', { weekday: 'short' })}</span>
+                      <span className="block font-semibold">{fmtTime(v.at)}</span>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <Link to={`/office/leads/${v.leadId}`} className="block font-semibold hover:underline break-words">{lead?.name}</Link>
+                      <p className="text-sm text-slate line-clamp-2 break-words">{lst?.title}, {v.mode === 'video' ? 'video call' : 'in person'}</p>
+                    </div>
                   </li>
                 )
               })}
@@ -85,17 +107,20 @@ export function Dashboard() {
           ) : <p className="mt-3 text-slate">No viewings booked.</p>}
         </section>
 
-        <section className="card p-5" aria-labelledby="pipe-h">
-          <div className="flex items-center justify-between"><h2 id="pipe-h" className="text-lg font-semibold">Pipeline snapshot</h2><span className="num text-sm text-slate">Open sale value {pkr(pipeValue)}</span></div>
-          <ul className="mt-4 space-y-2">
+        <section className="card p-4 sm:p-5 min-w-0" aria-labelledby="pipe-h">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <h2 id="pipe-h" className="text-lg font-semibold">Pipeline snapshot</h2>
+            <span className="num text-sm text-slate">Open sale value {pkr(pipeValue, { currency: 'PKR' })}</span>
+          </div>
+          <ul className="mt-4 space-y-2.5">
             {STAGES.map((st) => {
               const n = leads.filter((l) => l.stage === st).length
               const max = Math.max(...STAGES.map((x) => leads.filter((l) => l.stage === x).length), 1)
               return (
-                <li key={st}>
-                  <Link to="/office/pipeline" className="grid grid-cols-[130px_1fr_28px] items-center gap-3 text-sm group">
-                    <span className="text-slate group-hover:text-ink">{st}</span>
-                    <span className="h-2.5 rounded-full bg-mist overflow-hidden"><span className={clsx('block h-full rounded-full', st === 'Lost' ? 'bg-bad/50' : st === 'Won' ? 'bg-ok' : 'bg-ink')} style={{ width: `${(n / max) * 100}%` }} /></span>
+                <li key={st} className="min-w-0">
+                  <Link to="/office/pipeline" className="grid grid-cols-[minmax(96px,120px)_1fr_28px] sm:grid-cols-[130px_1fr_28px] items-center gap-2 sm:gap-3 text-sm group min-w-0">
+                    <span className="text-slate group-hover:text-ink truncate">{st}</span>
+                    <span className="h-2.5 rounded-full bg-mist overflow-hidden min-w-0"><span className={clsx('block h-full rounded-full', st === 'Lost' ? 'bg-bad/50' : st === 'Won' ? 'bg-ok' : 'bg-ink')} style={{ width: `${(n / max) * 100}%` }} /></span>
                     <span className="num text-right font-semibold">{n}</span>
                   </Link>
                 </li>
@@ -104,14 +129,21 @@ export function Dashboard() {
           </ul>
         </section>
 
-        <section className="card p-5" aria-labelledby="tasks-h">
-          <h2 id="tasks-h" className="text-lg font-semibold flex items-center gap-2"><ListChecks className="h-5 w-5" />Tasks due</h2>
+        <section className="card p-4 sm:p-5 min-w-0" aria-labelledby="tasks-h">
+          <h2 id="tasks-h" className="text-lg font-semibold flex items-center gap-2"><ListChecks className="h-5 w-5 shrink-0" />Tasks due</h2>
           {tasks.length ? (
-            <ul className="mt-3 space-y-2">{tasks.map((t) => <li key={t.id} className="flex items-center justify-between gap-3 text-[15px]"><span>{t.text} <Link to={`/office/leads/${t.lead.id}`} className="text-slate hover:underline">({t.lead.name})</Link></span><span className={clsx('text-sm shrink-0', new Date(t.due) < new Date() ? 'text-bad font-semibold' : 'text-slate')}>{new Date(t.due) < new Date() ? 'Overdue' : ago(t.due)}</span></li>)}</ul>
+            <ul className="mt-3 space-y-2.5">
+              {tasks.map((t) => (
+                <li key={t.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-3 text-[15px] min-w-0">
+                  <span className="min-w-0 break-words">{t.text} <Link to={`/office/leads/${t.lead.id}`} className="text-slate hover:underline">({t.lead.name})</Link></span>
+                  <span className={clsx('text-sm shrink-0', new Date(t.due) < new Date() ? 'text-bad font-semibold' : 'text-slate')}>{new Date(t.due) < new Date() ? 'Overdue' : ago(t.due)}</span>
+                </li>
+              ))}
+            </ul>
           ) : <p className="mt-3 text-slate">Nothing due. Nice.</p>}
           <h2 className="mt-6 text-lg font-semibold">Recent activity</h2>
           <ul className="mt-3 space-y-2.5">
-            {activity.map((e, i) => <li key={i} className="text-[14px] leading-snug"><Link to={`/office/leads/${e.lead.id}`} className="font-semibold hover:underline">{e.lead.name}</Link> <span className="text-slate">{e.text.charAt(0).toLowerCase() + e.text.slice(1)}, {ago(e.at)}</span></li>)}
+            {activity.map((e, i) => <li key={i} className="text-[14px] leading-snug break-words min-w-0"><Link to={`/office/leads/${e.lead.id}`} className="font-semibold hover:underline">{e.lead.name}</Link> <span className="text-slate">{e.text.charAt(0).toLowerCase() + e.text.slice(1)}, {ago(e.at)}</span></li>)}
           </ul>
         </section>
       </div>
@@ -121,9 +153,9 @@ export function Dashboard() {
 }
 
 const Kpi = ({ icon: I, label, value, to, tone }) => (
-  <Link to={to} className="card p-5 hover:shadow-lift transition-shadow">
-    <p className="flex items-center gap-2 text-sm text-slate"><I className="h-4 w-4" />{label}</p>
-    <p className={clsx('num mt-2 font-display text-3xl font-semibold', tone === 'bad' && 'text-bad', tone === 'brass' && 'text-brass-dark')}>{value}</p>
+  <Link to={to} className="card min-w-0 p-4 sm:p-5 hover:shadow-lift transition-shadow">
+    <p className="flex items-center gap-2 text-sm text-slate min-w-0"><I className="h-4 w-4 shrink-0" /><span className="leading-snug">{label}</span></p>
+    <p className={clsx('num mt-2 font-display text-2xl sm:text-3xl font-semibold', tone === 'bad' && 'text-bad', tone === 'brass' && 'text-brass-dark')}>{value}</p>
   </Link>
 )
 
@@ -202,7 +234,7 @@ export function Inbox() {
       ['Received', (l) => dt(l.createdAt)],
       ['Interested in', (l) => listingById(l.listingId)?.title || ''],
       ['Listing ref', (l) => l.listingId || ''],
-      ['Asking price', (l) => (listingById(l.listingId) ? priceLabel(listingById(l.listingId)) : '')],
+      ['Asking price', (l) => (listingById(l.listingId) ? priceLabel(listingById(l.listingId), 'PKR') : '')],
       ['Budget (PKR)', (l) => l.budget || ''],
       ['3D tour rooms viewed', (l) => (l.tour?.opened ? l.tour.rooms.length : '')],
       ['3D tour time (min)', (l) => (l.tour?.opened ? Math.round(l.tour.totalSeconds / 60) : '')],

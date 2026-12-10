@@ -33,17 +33,17 @@ export function SpeedToLead({ lead, compact }) {
   const m = Math.round((Date.now() - start) / 60000)
   const late = m > 15
   return (
-    <span className={clsx('num inline-flex items-center gap-1.5 text-sm font-semibold', late ? 'text-bad' : 'text-brass-dark')}>
-      <span className={clsx('h-2 w-2 rounded-full', late ? 'bg-bad animate-pulse' : 'bg-brass')} />
+    <span className={clsx('num inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap', late ? 'text-bad' : 'text-brass-dark')}>
+      <span className={clsx('h-2 w-2 rounded-full shrink-0', late ? 'bg-bad animate-pulse' : 'bg-brass')} />
       Waiting {m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${Math.floor(m / 1440)} d`}
     </span>
   )
 }
 
 export const PageTitle = ({ title, text, children }) => (
-  <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-    <div><h1 className="text-2xl sm:text-3xl font-semibold">{title}</h1>{text && <p className="mt-1 text-slate">{text}</p>}</div>
-    {children && <div className="flex flex-wrap gap-2">{children}</div>}
+  <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 min-w-0">
+    <div className="min-w-0"><h1 className="text-2xl sm:text-3xl font-semibold break-words">{title}</h1>{text && <p className="mt-1 text-slate">{text}</p>}</div>
+    {children && <div className="flex flex-wrap gap-2 shrink-0">{children}</div>}
   </div>
 )
 

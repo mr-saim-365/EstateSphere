@@ -9,12 +9,14 @@ import { LocationInput } from '../../components/SearchPanel'
 import { readParams, toSearch, filterListings, PRICE_STEPS } from '../../lib/search'
 import { CITIES, TYPES, AMENITIES, listings } from '../../data/listings'
 import { pkr } from '../../lib/format'
+import { useCurrency } from '../../context/CurrencyContext'
 import { useStore } from '../../store/useStore'
 import { usePageMeta } from '../../hooks/usePageMeta'
 
 const PAGE = 9
 
 export default function Search() {
+  const { currency } = useCurrency()
   const [sp, setSp] = useSearchParams()
   const nav = useNavigate()
   const p = useMemo(() => readParams(sp), [sp])
@@ -45,8 +47,8 @@ export default function Search() {
     p.city && ['city', p.city],
     p.q && ['q', `“${p.q}”`],
     p.type && ['type', p.type],
-    p.min && ['min', `From ${pkr(p.min)}`],
-    p.max && ['max', `Up to ${pkr(p.max)}`],
+    p.min && ['min', `From ${pkr(p.min, { currency })}`],
+    p.max && ['max', `Up to ${pkr(p.max, { currency })}`],
     p.beds && ['beds', `${p.beds}+ beds`],
     p.baths && ['baths', `${p.baths}+ baths`],
     p.furnished && ['furnished', 'Furnished'],
@@ -187,6 +189,7 @@ function Toggle({ label, checked, onChange }) {
 }
 
 function Filters({ p, update }) {
+  const { currency } = useCurrency()
   const steps = PRICE_STEPS[p.purpose || 'sale']
   const Pills = ({ k, opts }) => (
     <div className="flex flex-wrap gap-1.5">
@@ -214,11 +217,11 @@ function Filters({ p, update }) {
         <div className="grid grid-cols-2 gap-2">
           <select className="field" value={p.min} onChange={(e) => update({ min: +e.target.value })} aria-label="Minimum price">
             <option value={0}>No min</option>
-            {steps.slice(1).map((s) => <option key={s} value={s}>{pkr(s)}</option>)}
+            {steps.slice(1).map((s) => <option key={s} value={s}>{pkr(s, { currency })}</option>)}
           </select>
           <select className="field" value={p.max} onChange={(e) => update({ max: +e.target.value })} aria-label="Maximum price">
             <option value={0}>No max</option>
-            {steps.slice(1).map((s) => <option key={s} value={s}>{pkr(s)}</option>)}
+            {steps.slice(1).map((s) => <option key={s} value={s}>{pkr(s, { currency })}</option>)}
           </select>
         </div>
       </Group>

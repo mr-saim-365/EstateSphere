@@ -10,6 +10,7 @@ import FloorPlan from './FloorPlan'
 import { Icon360, Logo } from './ui'
 import { useStore } from '../store/useStore'
 import { priceLabel } from '../lib/format'
+import { useCurrency } from '../context/CurrencyContext'
 import { agentById } from '../data/agents'
 import tours from '../data/tours.json'
 
@@ -23,6 +24,7 @@ export const getTour = (id) => tours[id]
  * Closing returns the visitor to the same scroll position because the page underneath never unmounts.
  */
 export default function TourViewer({ listing, initialRoom, onClose, onAsk, onBook }) {
+  const { currency } = useCurrency()
   const tour = tours[listing.tourId]
   const startId = tour.scenes.some((s) => s.id === initialRoom) ? initialRoom : tour.start
   const box = useRef(null)
@@ -225,7 +227,7 @@ export default function TourViewer({ listing, initialRoom, onClose, onAsk, onBoo
           <div className="min-w-0">
             <p className="inline-flex items-center gap-1.5 text-sm text-white/80"><Icon360 className="h-4 w-4 text-brass-light" />3D tour, room {idx + 1} of {tour.scenes.length}</p>
             <h2 className="text-lg sm:text-2xl font-semibold truncate" aria-live="polite">{cur.name}</h2>
-            <p className="hidden sm:block text-sm text-white/75 truncate">{listing.title}, {priceLabel(listing)}</p>
+            <p className="hidden sm:block text-sm text-white/75 truncate">{listing.title}, {priceLabel(listing, currency)}</p>
           </div>
           <button onClick={close} className="btn btn-sm bg-white text-ink hover:bg-mist shrink-0"><X className="h-4 w-4" />Close tour</button>
         </div>
@@ -317,7 +319,7 @@ export default function TourViewer({ listing, initialRoom, onClose, onAsk, onBoo
           <div className="w-full max-w-md rounded-2xl bg-white text-ink p-6 shadow-float animate-rise">
             <p className="text-sm text-slate">You have seen {visited.length} of {tour.scenes.length} rooms</p>
             <h2 className="mt-1 text-2xl font-semibold">What would you like to do next?</h2>
-            <p className="mt-2 text-slate">{listing.title}, {priceLabel(listing)}</p>
+            <p className="mt-2 text-slate">{listing.title}, {priceLabel(listing, currency)}</p>
             <div className="mt-5 grid gap-2">
               <button className="btn btn-tour" onClick={() => act('Book a viewing', onBook)}><CalendarDays className="h-5 w-5" />Book a viewing</button>
               <button className="btn btn-primary" onClick={() => act('Ask the agent', onAsk)}><MessageCircle className="h-5 w-5" />Ask the agent a question</button>

@@ -6,9 +6,11 @@ import { listingBySlug } from '../../data/listings'
 import { agentById } from '../../data/agents'
 import { Logo } from '../../components/ui'
 import { priceLabel } from '../../lib/format'
+import { useCurrency } from '../../context/CurrencyContext'
 
 /** SAL-17: print-friendly brochure. "Save as PDF" from the print dialog gives the PDF. */
 export default function Brochure() {
+  const { currency } = useCurrency()
   const l = listingBySlug(useParams().slug)
   const [qr, setQr] = useState('')
   const url = `${location.origin}/property/${l?.slug}${l?.tourId ? '?tour=1' : ''}`
@@ -25,7 +27,7 @@ export default function Brochure() {
         <header className="flex items-center justify-between border-b border-line pb-4"><Logo /><p className="text-sm text-slate">Ref {l.id}</p></header>
         <h1 className="mt-6 text-3xl font-semibold">{l.title}</h1>
         <p className="text-slate">{l.address}</p>
-        <p className="num mt-2 font-display text-2xl font-semibold">{priceLabel(l)}</p>
+        <p className="num mt-2 font-display text-2xl font-semibold">{priceLabel(l, currency)}</p>
         <img src={l.cover} alt="" className="mt-5 h-[80mm] w-full rounded-lg object-cover" />
         <div className="mt-2 grid grid-cols-3 gap-2">{l.images.slice(0, 3).map((s) => <img key={s} src={s} alt="" className="h-[32mm] w-full rounded-md object-cover" />)}</div>
         <div className="mt-6 grid grid-cols-[1fr_44mm] gap-8">

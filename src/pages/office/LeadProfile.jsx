@@ -99,14 +99,14 @@ export default function LeadProfile() {
               {listing && (
                 <Link to={`/property/${listing.slug}`} target="_blank" className="mt-4 flex gap-3 rounded-xl border border-line p-2.5 hover:shadow-lift">
                   <img src={listing.cover} alt="" className="h-16 w-20 rounded-lg object-cover" />
-                  <span className="min-w-0"><span className="block font-semibold leading-snug">{listing.title}</span><span className="num text-sm text-slate">{priceLabel(listing)}</span></span>
+                  <span className="min-w-0"><span className="block font-semibold leading-snug">{listing.title}</span><span className="num text-sm text-slate">{priceLabel(listing, 'PKR')}</span></span>
                 </Link>
               )}
             </div>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-3 content-start text-[15px]">
               <div className="col-span-2"><dt className="text-sm text-slate">Phone</dt><dd className="num">{lead.phone}</dd></div>
               <div className="col-span-2"><dt className="text-sm text-slate">Email</dt><dd className="truncate">{lead.email || '—'}</dd></div>
-              <div><dt className="text-sm text-slate">Budget</dt><dd className="num">{lead.budget ? pkr(lead.budget) : '—'}</dd></div>
+              <div><dt className="text-sm text-slate">Budget</dt><dd className="num">{lead.budget ? pkr(lead.budget, { currency: 'PKR' }) : '—'}</dd></div>
               <div><dt className="text-sm text-slate">Timeline</dt><dd>{lead.requirements?.timeline || '—'}</dd></div>
               <div><dt className="text-sm text-slate">Prefers</dt><dd>{lead.preferredContact}</dd></div>
               <div><dt className="text-sm text-slate">Source</dt><dd>{lead.source}</dd></div>
@@ -158,7 +158,7 @@ export default function LeadProfile() {
                       <label className={clsx('flex gap-3 rounded-xl border p-2.5 cursor-pointer', picked.includes(m.id) ? 'border-ink bg-mist/50' : 'border-line')}>
                         <input type="checkbox" className="sr-only" checked={picked.includes(m.id)} onChange={() => setPicked((p) => (p.includes(m.id) ? p.filter((x) => x !== m.id) : [...p, m.id]))} />
                         <img src={m.cover} alt="" className="h-14 w-16 rounded-lg object-cover" />
-                        <span className="min-w-0 flex-1"><span className="block text-sm font-semibold leading-snug line-clamp-2">{m.title}</span><span className="num text-sm text-slate">{priceLabel(m)}</span></span>
+                        <span className="min-w-0 flex-1"><span className="block text-sm font-semibold leading-snug line-clamp-2">{m.title}</span><span className="num text-sm text-slate">{priceLabel(m, 'PKR')}</span></span>
                         <span className={clsx('grid h-5 w-5 place-items-center rounded border shrink-0', picked.includes(m.id) ? 'bg-ink border-ink text-white' : 'border-line')}>{picked.includes(m.id) && <Check className="h-3.5 w-3.5" />}</span>
                       </label>
                     </li>

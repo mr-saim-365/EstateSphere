@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Heart, Menu, X, Columns3 } from 'lucide-react'
 import clsx from 'clsx'
-import { DemoBanner, Logo, Toasts } from './ui'
+import { Logo, Toasts } from './ui'
 import { useStore } from '../store/useStore'
+import { useCurrency } from '../context/CurrencyContext'
 import Concierge from './Concierge'
 import { CookieBanner } from '../pages/site/Pages'
 
@@ -23,6 +24,7 @@ export default function SiteLayout() {
   const loc = useLocation()
   const favs = useStore((s) => s.favourites.length)
   const compare = useStore((s) => s.compare)
+  const { currency, setCurrency } = useCurrency()
   useEffect(() => { setOpen(false); window.scrollTo({ top: 0 }) }, [loc.pathname])
 
   const isActive = (n) => {
@@ -34,7 +36,6 @@ export default function SiteLayout() {
   return (
     <div className="min-h-screen flex flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] btn btn-primary">Skip to content</a>
-      <DemoBanner />
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-line">
         <div className="wrap flex h-16 items-center gap-6">
           <Link to="/" aria-label="EstateSphere home"><Logo /></Link>
@@ -43,7 +44,23 @@ export default function SiteLayout() {
               <Link key={n.label} to={n.to} className={clsx('px-3 h-9 inline-flex items-center rounded-lg text-[15px] font-medium transition-colors', isActive(n) ? 'bg-mist text-ink' : 'text-ink/75 hover:text-ink hover:bg-mist/60')}>{n.label}</Link>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+            <div className="inline-flex items-center rounded-lg border border-line bg-stone p-0.5 shrink-0" role="group" aria-label="Currency">
+              {['PKR', 'USD'].map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setCurrency(c)}
+                  aria-pressed={currency === c}
+                  className={clsx(
+                    'px-2 sm:px-2.5 h-7 rounded-md text-xs font-semibold transition-colors',
+                    currency === c ? 'bg-ink text-white' : 'text-slate hover:text-ink',
+                  )}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
             <Link to="/favourites" className="btn btn-ghost btn-sm relative" aria-label={`Saved properties (${favs})`}>
               <Heart className="h-5 w-5" />
               <span className="hidden sm:inline">Saved</span>

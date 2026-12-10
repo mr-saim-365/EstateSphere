@@ -80,7 +80,7 @@ export default function Pipeline() {
                     <StatusMenu label={`Stage of ${l.name}`} value={l.stage} options={STAGE_OPTIONS}
                       onChange={(v) => { if (v === 'Lost') return setLost(l); moveStage(l.id, v); toast(`${l.name} moved to ${v}.`) }} />
                   </td>
-                  <td className="num px-4 py-3">{l.budget ? pkr(l.budget) : '—'}</td>
+                  <td className="num px-4 py-3">{l.budget ? pkr(l.budget, { currency: 'PKR' }) : '—'}</td>
                   <td className="px-4 py-3 max-w-[220px] truncate">{listingById(l.listingId)?.title || '—'}</td>
                   <td className="px-4 py-3"><ScoreBadge lead={l} /></td>
                   <td className="px-4 py-3 text-slate">{ago(l.lastActivityAt)}</td>
@@ -113,7 +113,7 @@ function Column({ stage, leads }) {
     <section ref={setNodeRef} aria-label={`${stage}, ${leads.length} leads`} className={clsx('w-[272px] shrink-0 rounded-2xl p-2.5 transition-colors', isOver ? 'bg-brass/15 ring-2 ring-brass' : 'bg-mist/70')}>
       <header className="flex items-center justify-between px-1.5 pb-2.5">
         <h2 className="font-sans text-[15px] font-semibold tracking-normal">{stage}</h2>
-        <span className="num text-sm text-slate">{leads.length}{value ? `, ${pkr(value)}` : ''}</span>
+        <span className="num text-sm text-slate">{leads.length}{value ? `, ${pkr(value, { currency: 'PKR' })}` : ''}</span>
       </header>
       <ul className="space-y-2 min-h-24">
         {leads.map((l) => <li key={l.id}><Card lead={l} /></li>)}
@@ -138,7 +138,7 @@ function Card({ lead, overlay }) {
       {lst && <p className="mt-1 text-sm text-slate leading-snug line-clamp-2">{lst.title}</p>}
       {lead.tour?.opened && <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brass-dark"><Icon360 className="h-3.5 w-3.5" />3D tour, {lead.tour.rooms.length} rooms</p>}
       <div className="mt-2.5 flex items-center justify-between gap-2 text-sm">
-        <span className="num font-semibold">{lead.budget ? pkr(lead.budget) : 'No budget yet'}</span>
+        <span className="num font-semibold">{lead.budget ? pkr(lead.budget, { currency: 'PKR' }) : 'No budget yet'}</span>
         <Avatar agent={agentById(lead.agentId)} size={22} />
       </div>
       <p className={clsx('mt-1.5 inline-flex items-center gap-1 text-xs', stale ? 'text-bad font-semibold' : 'text-slate')}><Clock3 className="h-3.5 w-3.5" />{stale ? `No contact for ${Math.floor((Date.now() - new Date(lead.lastActivityAt)) / 864e5)} days` : `Last contact ${ago(lead.lastActivityAt)}`}</p>

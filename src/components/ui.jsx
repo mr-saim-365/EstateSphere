@@ -127,18 +127,6 @@ export function Toasts() {
   )
 }
 
-export function DemoBanner({ dark = false }) {
-  const reset = useStore((s) => s.resetDemo)
-  return (
-    <div className={clsx('text-[13px]', dark ? 'bg-[#0c2228] text-white/75' : 'bg-ink text-white/80')}>
-      <div className="wrap flex items-center justify-between gap-3 h-9">
-        <p className="truncate">Demonstration site. Properties, people and prices are sample data.</p>
-        <button onClick={reset} className="shrink-0 underline underline-offset-2 hover:text-white">Reset demo</button>
-      </div>
-    </div>
-  )
-}
-
 export const Field = ({ label, error, hint, children, id }) => (
   <div>
     {label && <label htmlFor={id} className="label">{label}</label>}

@@ -131,7 +131,7 @@ export function ListingsAdmin() {
               return (
                 <tr key={l.id} className="border-t border-line">
                   <td className="px-4 py-3"><div className="flex items-center gap-3"><img src={l.cover} alt="" className="h-12 w-16 rounded-lg object-cover" /><span><Link to={`/property/${l.slug}`} target="_blank" className="font-semibold hover:underline">{l.title}</Link><span className="block text-sm text-slate">{l.id}, {l.area}{l.custom && <span className="ml-2 inline-flex rounded bg-brass/15 px-1.5 text-xs font-semibold text-brass-dark">Added here</span>}</span></span></div></td>
-                  <td className="num px-4 py-3">{priceLabel(l)}</td>
+                  <td className="num px-4 py-3">{priceLabel(l, 'PKR')}</td>
                   <td className="px-4 py-3">{l.tourId ? <span className="inline-flex items-center gap-1 text-sm font-semibold text-brass-dark"><Icon360 className="h-4 w-4" />Linked</span> : <span className="text-sm text-slate">None</span>}</td>
                   <td className="num px-4 py-3">{leads.filter((x) => x.listingId === l.id).length}</td>
                   <td className="px-4 py-3"><Avatar agent={agentById(l.agentId)} size={28} /></td>
@@ -199,7 +199,7 @@ export function Performance() {
                 <td className="num px-4 py-3">{r.viewings}</td>
                 <td className="num px-4 py-3">{r.conv}%</td>
                 <td className="num px-4 py-3">{r.won} of {r.target}</td>
-                <td className="num px-4 py-3">{r.revenue ? pkr(r.revenue) : '—'}</td>
+                <td className="num px-4 py-3">{r.revenue ? pkr(r.revenue, { currency: 'PKR' }) : '—'}</td>
               </tr>
             ))}
           </tbody>

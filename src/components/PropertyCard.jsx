@@ -5,6 +5,7 @@ import { Avatar, Icon360, StatusBadge } from './ui'
 import { useListing, useStore } from '../store/useStore'
 import { agentById } from '../data/agents'
 import { priceLabel } from '../lib/format'
+import { useCurrency } from '../context/CurrencyContext'
 
 export function Facts({ l, className }) {
   return (
@@ -32,6 +33,7 @@ export function FavButton({ id, className, light }) {
 }
 
 export default function PropertyCard({ listing, layout = 'grid', showCompare = true }) {
+  const { currency } = useCurrency()
   const l = useListing(listing)
   const agent = agentById(l.agentId)
   const inCompare = useStore((s) => s.compare.includes(l.id))
@@ -49,7 +51,7 @@ export default function PropertyCard({ listing, layout = 'grid', showCompare = t
         <FavButton id={l.id} light className="absolute right-3 top-3 z-10" />
       </div>
       <div className="p-4 sm:p-5 flex flex-col gap-2 flex-1">
-        <p className="num font-display text-xl font-semibold">{priceLabel(l)}</p>
+        <p className="num font-display text-xl font-semibold">{priceLabel(l, currency)}</p>
         <h3 className="font-sans text-[16px] font-semibold leading-snug tracking-normal">
           <Link to={`/property/${l.slug}`} className="after:absolute after:inset-0 focus:outline-none">{l.title}</Link>
         </h3>

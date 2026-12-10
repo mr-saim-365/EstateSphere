@@ -1,9 +1,9 @@
 // Demo marketing content. All quotes and names are fictional.
 export const areas = [
-  { city: 'Lahore', name: 'Gulberg', blurb: 'Central, walkable, close to MM Alam Road and Jilani Park.', image: '/media/t-city/ext-building.jpg', avgSale: 'PKR 2.9 crore', query: { city: 'Lahore', q: 'Gulberg' } },
-  { city: 'Lahore', name: 'DHA', blurb: 'Planned phases with wide roads, parks and family homes.', image: '/media/exteriors/house-0.jpg', avgSale: 'PKR 6.5 crore', query: { city: 'Lahore', q: 'DHA' } },
-  { city: 'Karachi', name: 'Clifton', blurb: 'Sea breeze, schools and the city’s best dining.', image: '/media/exteriors/midrise-0.jpg', avgSale: 'PKR 4.8 crore', query: { city: 'Karachi', q: 'Clifton' } },
-  { city: 'Islamabad', name: 'Bahria Enclave', blurb: 'Hill views and new villas twenty minutes from the Blue Area.', image: '/media/exteriors/house-1.jpg', avgSale: 'PKR 5.6 crore', query: { city: 'Islamabad', q: 'Bahria Enclave' } },
+  { city: 'Lahore', name: 'Gulberg', blurb: 'Central, walkable, close to MM Alam Road and Jilani Park.', image: '/media/t-city/ext-building.jpg', avgSale: 'PKR 2.9 crore', avgSalePkr: 29000000, query: { city: 'Lahore', q: 'Gulberg' } },
+  { city: 'Lahore', name: 'DHA', blurb: 'Planned phases with wide roads, parks and family homes.', image: '/media/exteriors/house-0.jpg', avgSale: 'PKR 6.5 crore', avgSalePkr: 65000000, query: { city: 'Lahore', q: 'DHA' } },
+  { city: 'Karachi', name: 'Clifton', blurb: 'Sea breeze, schools and the city’s best dining.', image: '/media/exteriors/midrise-0.jpg', avgSale: 'PKR 4.8 crore', avgSalePkr: 48000000, query: { city: 'Karachi', q: 'Clifton' } },
+  { city: 'Islamabad', name: 'Bahria Enclave', blurb: 'Hill views and new villas twenty minutes from the Blue Area.', image: '/media/exteriors/house-1.jpg', avgSale: 'PKR 5.6 crore', avgSalePkr: 56000000, query: { city: 'Islamabad', q: 'Bahria Enclave' } },
 ]
 
 export const testimonials = [
