@@ -9,7 +9,7 @@ function Slider({ id, label, value, min, max, step, onChange, format }) {
         <span className="num text-[15px] font-semibold">{format(value)}</span>
       </div>
       <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)}
-        className="mt-2 w-full accent-[#12313A] h-2" />
+        className="mt-2 w-full accent-[#0F1A2B] h-2" />
     </div>
   )
 }

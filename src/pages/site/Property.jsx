@@ -313,7 +313,7 @@ export default function Property() {
       </Modal>
       {lightbox !== null && <Lightbox images={[l.cover, ...l.images]} start={lightbox} title={l.title} onClose={() => setLightbox(null)} />}
       {tourOpen && tour && (
-        <Suspense fallback={<div className="fixed inset-0 z-[65] grid place-items-center bg-[#0e2329] text-white/80">Opening the 3D tour…</div>}>
+        <Suspense fallback={<div className="fixed inset-0 z-[65] grid place-items-center bg-[#0a1422] text-white/80">Opening the 3D tour…</div>}>
           <TourViewer listing={l} initialRoom={sp.get('room')} onClose={closeTour} onAsk={() => setModal('enquiry')} onBook={() => setModal('booking')} />
         </Suspense>
       )}
@@ -369,7 +369,7 @@ function Lightbox({ images, start, title, onClose }) {
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
   }) // eslint-disable-line
   return (
-    <div className="fixed inset-0 z-[80] bg-[#0a1b20] text-white flex flex-col animate-fade" role="dialog" aria-modal="true" aria-label={`Photos of ${title}`}>
+    <div className="fixed inset-0 z-[80] bg-[#070f19] text-white flex flex-col animate-fade" role="dialog" aria-modal="true" aria-label={`Photos of ${title}`}>
       <div className="flex items-center justify-between px-4 h-14">
         <p className="num text-sm text-white/75">{i + 1} / {images.length}</p>
         <button onClick={onClose} className="btn btn-sm bg-white/10 hover:bg-white/20 text-white"><X className="h-4 w-4" />Close</button>

@@ -96,7 +96,7 @@ export default function Pipeline() {
           <fieldset>
             <legend className="label">Why was this lead lost? A reason is required for reporting.</legend>
             <div className="mt-2 space-y-1.5">
-              {LOST_REASONS.map((r) => <label key={r} className="flex items-center gap-2.5 py-1 cursor-pointer"><input type="radio" name="lost" className="h-4 w-4 accent-[#12313A]" checked={reason === r} onChange={() => setReason(r)} />{r}</label>)}
+              {LOST_REASONS.map((r) => <label key={r} className="flex items-center gap-2.5 py-1 cursor-pointer"><input type="radio" name="lost" className="h-4 w-4 accent-[#0F1A2B]" checked={reason === r} onChange={() => setReason(r)} />{r}</label>)}
             </div>
           </fieldset>
           <div className="mt-6 flex gap-2"><button type="button" className="btn btn-outline flex-1" onClick={() => setLost(null)}>Cancel</button><button className="btn btn-primary flex-1">Mark as lost</button></div>

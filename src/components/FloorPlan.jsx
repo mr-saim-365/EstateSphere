@@ -44,23 +44,23 @@ export default function FloorPlan({ scenes, current, yaw = 0, onPick, className,
             aria-current={active || undefined}
             onClick={() => onPick?.(s.id)}
             onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onPick?.(s.id))}
-            className={clsx(onPick && 'cursor-pointer', 'outline-none [&:focus-visible>rect]:stroke-[#E2B76A]')}>
+            className={clsx(onPick && 'cursor-pointer', 'outline-none [&:focus-visible>rect]:stroke-[#E6C48F]')}>
             <rect x={s.plan.x} y={s.plan.y} width={s.plan.w} height={s.plan.h}
               fill={active ? (dark ? 'rgba(184,135,59,.35)' : 'rgba(184,135,59,.22)') : (dark ? 'rgba(255,255,255,.08)' : '#fff')}
-              stroke={dark ? 'rgba(255,255,255,.75)' : '#12313A'} strokeWidth={0.12}
-              className={clsx(onPick && !active && (dark ? 'hover:fill-white/20' : 'hover:fill-[#E4EBE7]'))} />
+              stroke={dark ? 'rgba(255,255,255,.75)' : '#0F1A2B'} strokeWidth={0.12}
+              className={clsx(onPick && !active && (dark ? 'hover:fill-white/20' : 'hover:fill-[#F2EDE5]'))} />
             {(() => {
               const lab = fitLabel(s, showSizes ? 0.5 : 0.55)
               return (
                 <text x={s.plan.x + s.plan.w / 2} y={s.plan.y + (showSizes ? s.plan.h / 2 - 0.1 : 0.85)} textAnchor="middle"
-                  fontSize={lab.size} fontWeight="600" fill={dark ? '#fff' : '#12313A'} style={{ pointerEvents: 'none', fontFamily: 'var(--font-sans)' }}>
+                  fontSize={lab.size} fontWeight="600" fill={dark ? '#fff' : '#0F1A2B'} style={{ pointerEvents: 'none', fontFamily: 'var(--font-sans)' }}>
                   {lab.text}
                 </text>
               )
             })()}
             {showSizes && (
               <text x={s.plan.x + s.plan.w / 2} y={s.plan.y + s.plan.h / 2 + 0.55} textAnchor="middle" fontSize={0.38}
-                fill={dark ? 'rgba(255,255,255,.7)' : '#5A6B70'} style={{ pointerEvents: 'none', fontFamily: 'var(--font-sans)' }}>
+                fill={dark ? 'rgba(255,255,255,.7)' : '#5F6672'} style={{ pointerEvents: 'none', fontFamily: 'var(--font-sans)' }}>
                 {s.size}
               </text>
             )}
@@ -70,7 +70,7 @@ export default function FloorPlan({ scenes, current, yaw = 0, onPick, className,
       {cone && (
         <g style={{ pointerEvents: 'none' }}>
           <path d={cone.d} fill="rgba(226,183,106,.55)" />
-          <circle cx={cone.cx} cy={cone.cy} r={0.22} fill="#B8873B" stroke="#fff" strokeWidth={0.08} />
+          <circle cx={cone.cx} cy={cone.cy} r={0.22} fill="#D4A86A" stroke="#fff" strokeWidth={0.08} />
         </g>
       )}
     </svg>

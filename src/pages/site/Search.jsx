@@ -237,7 +237,7 @@ function Filters({ p, update }) {
         <div className="space-y-1">
           {AMENITIES.filter((a) => a !== 'Furnished').map((a) => (
             <label key={a} className="flex items-center gap-2.5 py-1 cursor-pointer text-[15px]">
-              <input type="checkbox" className="h-4 w-4 accent-[#12313A]" checked={p.amenities.includes(a)} onChange={(e) => update({ amenities: e.target.checked ? [...p.amenities, a] : p.amenities.filter((x) => x !== a) })} />{a}
+              <input type="checkbox" className="h-4 w-4 accent-[#0F1A2B]" checked={p.amenities.includes(a)} onChange={(e) => update({ amenities: e.target.checked ? [...p.amenities, a] : p.amenities.filter((x) => x !== a) })} />{a}
             </label>
           ))}
         </div>

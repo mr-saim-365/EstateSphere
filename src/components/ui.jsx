@@ -8,9 +8,9 @@ export function Logo({ light = false, small = false }) {
   return (
     <span className={clsx('inline-flex items-center gap-2 font-display font-semibold tracking-tight', small ? 'text-lg' : 'text-xl', light ? 'text-white' : 'text-ink')}>
       <svg viewBox="0 0 32 32" className={small ? 'h-6 w-6' : 'h-7 w-7'} aria-hidden>
-        <rect width="32" height="32" rx="8" fill={light ? '#fff' : '#12313A'} />
-        <circle cx="16" cy="16" r="8.5" fill="none" stroke="#B8873B" strokeWidth="2.2" />
-        <ellipse cx="16" cy="16" rx="8.5" ry="3.4" fill="none" stroke="#B8873B" strokeWidth="1.6" />
+        <rect width="32" height="32" rx="8" fill={light ? '#fff' : '#0F1A2B'} />
+        <circle cx="16" cy="16" r="8.5" fill="none" stroke="#D4A86A" strokeWidth="2.2" />
+        <ellipse cx="16" cy="16" rx="8.5" ry="3.4" fill="none" stroke="#D4A86A" strokeWidth="1.6" />
       </svg>
       EstateSphere
     </span>
@@ -43,7 +43,7 @@ export const StatusBadge = ({ status }) => (
 export const Avatar = ({ agent, size = 40, className }) => (
   <span
     className={clsx('inline-grid place-items-center rounded-full font-display font-semibold text-white shrink-0', className)}
-    style={{ width: size, height: size, background: agent?.tone || '#2B4A53', fontSize: size * 0.38 }}
+    style={{ width: size, height: size, background: agent?.tone || '#1E2A3D', fontSize: size * 0.38 }}
     aria-hidden
   >
     {initials(agent?.name || '?')}
@@ -130,7 +130,7 @@ export function Toasts() {
 export function DemoBanner({ dark = false }) {
   const reset = useStore((s) => s.resetDemo)
   return (
-    <div className={clsx('text-[13px]', dark ? 'bg-[#0c2228] text-white/75' : 'bg-ink text-white/80')}>
+    <div className={clsx('text-[13px]', dark ? 'bg-[#0b1523] text-white/75' : 'bg-ink text-white/80')}>
       <div className="wrap flex items-center justify-between gap-3 h-9">
         <p className="truncate">Demonstration site. Properties, people and prices are sample data.</p>
         <button onClick={reset} className="shrink-0 underline underline-offset-2 hover:text-white">Reset demo</button>

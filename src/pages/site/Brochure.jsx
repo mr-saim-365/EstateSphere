@@ -12,7 +12,7 @@ export default function Brochure() {
   const l = listingBySlug(useParams().slug)
   const [qr, setQr] = useState('')
   const url = `${location.origin}/property/${l?.slug}${l?.tourId ? '?tour=1' : ''}`
-  useEffect(() => { if (l) QRCode.toDataURL(url, { margin: 1, width: 280, color: { dark: '#12313A' } }).then(setQr) }, [url]) // eslint-disable-line
+  useEffect(() => { if (l) QRCode.toDataURL(url, { margin: 1, width: 280, color: { dark: '#0F1A2B' } }).then(setQr) }, [url]) // eslint-disable-line
   useEffect(() => { document.title = l ? `${l.title} brochure` : 'Brochure' }, [l])
   if (!l) return null
   const agent = agentById(l.agentId)

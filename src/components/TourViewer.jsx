@@ -200,14 +200,14 @@ export default function TourViewer({ listing, initialRoom, onClose, onAsk, onBoo
   const cur = scene(current)
 
   return createPortal(
-    <div className="fixed inset-0 z-[65] bg-[#0e2329] text-white" role="dialog" aria-modal="true" aria-label={`3D tour of ${listing.title}`} data-tour>
+    <div className="fixed inset-0 z-[65] bg-[#0a1422] text-white" role="dialog" aria-modal="true" aria-label={`3D tour of ${listing.title}`} data-tour>
       <div ref={box} className="absolute inset-0" />
 
       {/* Branded loading screen with the first room preview */}
       {!ready && (
         <div className="absolute inset-0 z-20 grid place-items-center animate-fade">
           <img src={`/media/${tour.id}/${startId}-thumb.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover scale-110 blur-md opacity-60" />
-          <div className="absolute inset-0 bg-[#0e2329]/55" />
+          <div className="absolute inset-0 bg-[#0a1422]/55" />
           <div className="relative text-center px-6">
             <Logo light small />
             <h2 className="mt-6 text-2xl sm:text-3xl font-semibold text-white max-w-md">{listing.title}</h2>
@@ -268,7 +268,7 @@ export default function TourViewer({ listing, initialRoom, onClose, onAsk, onBoo
       <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/60 to-transparent pt-16 pb-[max(12px,env(safe-area-inset-bottom))]">
         <div className="flex items-end gap-4 px-4 sm:px-6">
           {hasPlan && planOpen && (
-            <div className="hidden sm:block w-56 shrink-0 rounded-xl bg-[#0e2329]/80 backdrop-blur p-3 border border-white/10">
+            <div className="hidden sm:block w-56 shrink-0 rounded-xl bg-[#0a1422]/80 backdrop-blur p-3 border border-white/10">
               <div className="flex items-center justify-between mb-2">
                 <p className="text-sm font-semibold">Floor plan</p>
                 <p className="text-xs text-white/60">Tap a room</p>
@@ -313,7 +313,7 @@ export default function TourViewer({ listing, initialRoom, onClose, onAsk, onBoo
 
       {/* End of tour card */}
       {ended && (
-        <div className="absolute inset-0 z-30 grid place-items-center bg-[#0e2329]/70 backdrop-blur-sm p-4 animate-fade">
+        <div className="absolute inset-0 z-30 grid place-items-center bg-[#0a1422]/70 backdrop-blur-sm p-4 animate-fade">
           <div className="w-full max-w-md rounded-2xl bg-white text-ink p-6 shadow-float animate-rise">
             <p className="text-sm text-slate">You have seen {visited.length} of {tour.scenes.length} rooms</p>
             <h2 className="mt-1 text-2xl font-semibold">What would you like to do next?</h2>

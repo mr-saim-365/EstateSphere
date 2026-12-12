@@ -84,7 +84,7 @@ function TopBar({ onMenu }) {
   const ref = useRef(null)
   const mine = notifications.filter((n) => session.role !== 'Agent' || n.agentId === session.agentId)
   const unread = mine.filter((n) => !n.read).length
-  const me = session.role === 'Agent' ? agentById(session.agentId) : { name: 'Imran Sheikh', tone: '#12313A', role: 'Broker manager' }
+  const me = session.role === 'Agent' ? agentById(session.agentId) : { name: 'Imran Sheikh', tone: '#0F1A2B', role: 'Broker manager' }
   useEffect(() => {
     const h = (e) => !ref.current?.contains(e.target) && setOpen(null)
     document.addEventListener('mousedown', h)

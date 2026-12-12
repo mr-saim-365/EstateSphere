@@ -230,7 +230,7 @@ export default function LeadProfile() {
             <h2 id="tk-h" className="text-lg font-semibold flex items-center gap-2"><ListChecks className="h-5 w-5" />Tasks</h2>
             <ul className="mt-3 space-y-1.5">
               {lead.tasks.map((t) => (
-                <li key={t.id}><label className="flex items-start gap-2.5 cursor-pointer text-[15px]"><input type="checkbox" className="mt-1 h-4 w-4 accent-[#12313A]" checked={t.done} onChange={() => toggleTask(lead.id, t.id)} /><span className={clsx(t.done && 'line-through text-slate')}>{t.text} <span className={clsx('text-xs', !t.done && new Date(t.due) < new Date() ? 'text-bad font-semibold' : 'text-slate')}>({new Date(t.due) < new Date() ? 'overdue' : `due ${fmtDateTime(t.due)}`})</span></span></label></li>
+                <li key={t.id}><label className="flex items-start gap-2.5 cursor-pointer text-[15px]"><input type="checkbox" className="mt-1 h-4 w-4 accent-[#0F1A2B]" checked={t.done} onChange={() => toggleTask(lead.id, t.id)} /><span className={clsx(t.done && 'line-through text-slate')}>{t.text} <span className={clsx('text-xs', !t.done && new Date(t.due) < new Date() ? 'text-bad font-semibold' : 'text-slate')}>({new Date(t.due) < new Date() ? 'overdue' : `due ${fmtDateTime(t.due)}`})</span></span></label></li>
               ))}
             </ul>
             <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (task.trim()) { addTask(lead.id, task.trim(), new Date(Date.now() + 864e5).toISOString()); setTask('') } }}>
@@ -245,7 +245,7 @@ export default function LeadProfile() {
       <Modal open={lostOpen} onClose={() => setLostOpen(false)} title={`Mark ${lead.name} as lost`}>
         <form onSubmit={(e) => { e.preventDefault(); moveStage(lead.id, 'Lost', reason); setLostOpen(false) }}>
           <fieldset><legend className="label">Reason</legend>
-            {LOST_REASONS.map((r) => <label key={r} className="flex items-center gap-2.5 py-1 cursor-pointer"><input type="radio" name="lr" className="h-4 w-4 accent-[#12313A]" checked={reason === r} onChange={() => setReason(r)} />{r}</label>)}
+            {LOST_REASONS.map((r) => <label key={r} className="flex items-center gap-2.5 py-1 cursor-pointer"><input type="radio" name="lr" className="h-4 w-4 accent-[#0F1A2B]" checked={reason === r} onChange={() => setReason(r)} />{r}</label>)}
           </fieldset>
           <button className="btn btn-primary w-full mt-5">Mark as lost</button>
         </form>

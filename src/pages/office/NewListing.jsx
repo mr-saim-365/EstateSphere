@@ -266,7 +266,7 @@ export default function NewListing() {
                   <input id={fid('year')} inputMode="numeric" maxLength={4} className={clsx('field num', err.yearBuilt && 'border-bad')} value={f.yearBuilt} onChange={(e) => set('yearBuilt', e.target.value.replace(/\D/g, ''))} placeholder="2022" />
                 </Field>
                 <label className="sm:col-span-2 flex items-center gap-3 rounded-xl border border-line px-4 py-3 cursor-pointer">
-                  <input type="checkbox" className="h-5 w-5 accent-[#12313A]" checked={f.furnished} onChange={(e) => set('furnished', e.target.checked)} />
+                  <input type="checkbox" className="h-5 w-5 accent-[#0F1A2B]" checked={f.furnished} onChange={(e) => set('furnished', e.target.checked)} />
                   <span><span className="font-semibold">Furnished</span><span className="block text-sm text-slate">Sold or rented with furniture and appliances</span></span>
                 </label>
               </>
@@ -388,7 +388,7 @@ export default function NewListing() {
   )
 }
 
-const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#E4EBE7"/><text x="200" y="158" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#5A6B70">Photos coming soon</text></svg>')
+const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F2EDE5"/><text x="200" y="158" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#5F6672">Photos coming soon</text></svg>')
 
 function Pills({ value, onChange, options }) {
   return (

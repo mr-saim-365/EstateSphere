@@ -44,7 +44,7 @@ export default function Login() {
           <div className="mt-8 border-t border-line pt-6">
             <p className="text-sm font-semibold">Quick demo sign-in</p>
             <ul className="mt-3 space-y-2">
-              <li><button onClick={() => go({ role: 'Manager' })} className="w-full card flex items-center gap-3 p-3 text-left hover:shadow-lift"><Avatar agent={{ name: 'Imran Sheikh', tone: '#12313A' }} size={36} /><span><span className="block font-semibold">Imran Sheikh</span><span className="text-sm text-slate">Broker manager, sees the whole team</span></span></button></li>
+              <li><button onClick={() => go({ role: 'Manager' })} className="w-full card flex items-center gap-3 p-3 text-left hover:shadow-lift"><Avatar agent={{ name: 'Imran Sheikh', tone: '#0F1A2B' }} size={36} /><span><span className="block font-semibold">Imran Sheikh</span><span className="text-sm text-slate">Broker manager, sees the whole team</span></span></button></li>
               {agents.slice(0, 2).map((a) => (
                 <li key={a.id}><button onClick={() => go({ role: 'Agent', agentId: a.id })} className="w-full card flex items-center gap-3 p-3 text-left hover:shadow-lift"><Avatar agent={a} size={36} /><span><span className="block font-semibold">{a.name}</span><span className="text-sm text-slate">Agent, sees own leads only</span></span></button></li>
               ))}

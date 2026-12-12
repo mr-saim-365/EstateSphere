@@ -3,7 +3,7 @@ export const agents = [
   {
     id: 'ayesha-siddiqui', name: 'Ayesha Siddiqui', role: 'Senior agent', city: 'Lahore',
     areas: ['Gulberg', 'Model Town', 'Cantt'], languages: ['English', 'Urdu', 'Punjabi'],
-    phone: '+92 300 111 2041', email: 'ayesha@estatesphere.demo', tone: '#2B4A53', joined: 2017,
+    phone: '+92 300 111 2041', email: 'ayesha@estatesphere.demo', tone: '#1E2A3D', joined: 2017,
     sold: 84, rating: 4.9,
     bio: 'Ayesha has spent eight years matching families with apartments and townhouses in central Lahore. She is known for honest pricing advice and for getting buyers through paperwork without surprises.',
     availability: { days: [1, 2, 3, 4, 5, 6], from: 10, to: 18 },
@@ -35,7 +35,7 @@ export const agents = [
   {
     id: 'zara-hussain', name: 'Zara Hussain', role: 'Commercial lead', city: 'Islamabad',
     areas: ['Blue Area', 'Gulberg Lahore'], languages: ['English', 'Urdu'],
-    phone: '+92 302 515 9087', email: 'zara@estatesphere.demo', tone: '#85601F', joined: 2018,
+    phone: '+92 302 515 9087', email: 'zara@estatesphere.demo', tone: '#8A6635', joined: 2018,
     sold: 36, rating: 4.8,
     bio: 'Zara handles offices, retail floors and commercial plots. She helps companies compare fit-out costs, lease terms and footfall before they commit.',
     availability: { days: [1, 2, 3, 4, 5], from: 10, to: 18 },
