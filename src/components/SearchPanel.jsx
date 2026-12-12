@@ -5,6 +5,7 @@ import clsx from 'clsx'
 import { suggest, toSearch, PRICE_STEPS } from '../lib/search'
 import { TYPES } from '../data/listings'
 import { pkr } from '../lib/format'
+import { useCurrency } from '../context/CurrencyContext'
 
 export function LocationInput({ value, onChange, onPick, className, placeholder = 'Area, city or project', inputClass }) {
   const [open, setOpen] = useState(false)
@@ -52,6 +53,7 @@ export function LocationInput({ value, onChange, onPick, className, placeholder 
 }
 
 export default function SearchPanel({ className }) {
+  const { currency } = useCurrency()
   const nav = useNavigate()
   const [tab, setTab] = useState('sale')
   const [q, setQ] = useState('')
@@ -100,7 +102,7 @@ export default function SearchPanel({ className }) {
             <Building2 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate" />
             <select className="field pl-10 appearance-none" value={max} onChange={(e) => setMax(+e.target.value)} aria-label="Maximum price">
               <option value={0}>Any price</option>
-              {PRICE_STEPS[tab].slice(1).map((p) => <option key={p} value={p}>Up to {pkr(p)}{tab === 'rent' ? ' / mo' : ''}</option>)}
+              {PRICE_STEPS[tab].slice(1).map((p) => <option key={p} value={p}>Up to {pkr(p, { currency })}{tab === 'rent' ? ' / mo' : ''}</option>)}
             </select>
           </div>
           <button className="btn btn-primary h-11 px-6"><Search className="h-5 w-5" />Search</button>

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { LayoutDashboard, Inbox, Columns3, CalendarDays, Building, BarChart3, Bell, LogOut, Menu, X, Search, RotateCcw, ExternalLink } from 'lucide-react'
 import clsx from 'clsx'
-import { Avatar, DemoBanner, Logo, Toasts } from '../../components/ui'
+import { Avatar, Logo, Toasts } from '../../components/ui'
 import { useStore } from '../../store/useStore'
 import { agentById } from '../../data/agents'
 import { ago } from '../../lib/format'
@@ -40,9 +40,8 @@ export default function OfficeLayout() {
     </nav>
   )
   return (
-    <div className="min-h-screen bg-stone">
-      <DemoBanner dark />
-      <div className="flex">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-stone">
+      <div className="flex min-w-0 w-full">
         <aside className="hidden lg:flex sticky top-0 h-screen w-60 shrink-0 flex-col bg-ink px-3 py-5">
           <Link to="/office" className="px-3"><Logo light small /></Link>
           <p className="px-3 mt-1 text-xs text-white/50">Sales back office</p>
@@ -54,15 +53,18 @@ export default function OfficeLayout() {
         {menu && (
           <div className="lg:hidden fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Menu">
             <div className="absolute inset-0 bg-ink/50" onClick={() => setMenu(false)} />
-            <aside className="absolute inset-y-0 left-0 w-72 bg-ink px-3 py-5 animate-fade">
+            <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] flex flex-col bg-ink px-3 py-5 animate-fade">
               <div className="flex items-center justify-between px-3"><Logo light small /><button onClick={() => setMenu(false)} className="text-white" aria-label="Close menu"><X /></button></div>
-              <div className="mt-7"><Nav /></div>
+              <div className="mt-7 flex-1 overflow-y-auto"><Nav /></div>
+              <div className="mt-auto px-3 pt-4 border-t border-white/10">
+                <Link to="/" target="_blank" className="flex items-center gap-2 text-sm text-white/70 hover:text-white"><ExternalLink className="h-4 w-4" />View public website</Link>
+              </div>
             </aside>
           </div>
         )}
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 w-full max-w-full">
           <TopBar onMenu={() => setMenu(true)} />
-          <main className="px-4 sm:px-6 lg:px-8 py-6 max-w-[1500px]"><Outlet /></main>
+          <main className="px-4 sm:px-6 lg:px-8 py-6 w-full max-w-[1500px] min-w-0 overflow-x-hidden"><Outlet /></main>
         </div>
       </div>
       <Toasts />
@@ -92,18 +94,18 @@ function TopBar({ onMenu }) {
   }, [])
   const hits = q.length > 1 ? leads.filter((l) => `${l.name} ${l.phone} ${l.email}`.toLowerCase().includes(q.toLowerCase())).slice(0, 6) : []
   return (
-    <header ref={ref} className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-line bg-white/95 backdrop-blur px-4 sm:px-6 lg:px-8">
-      <button className="lg:hidden btn btn-ghost btn-sm" onClick={onMenu} aria-label="Open menu"><Menu className="h-5 w-5" /></button>
-      <div className="relative flex-1 max-w-md">
+    <header ref={ref} className="sticky top-0 z-40 flex h-16 w-full max-w-full items-center gap-2 sm:gap-3 border-b border-line bg-white/95 backdrop-blur px-4 sm:px-6 lg:px-8">
+      <button className="lg:hidden shrink-0 btn btn-ghost btn-sm -ml-1.5" onClick={onMenu} aria-label="Open menu"><Menu className="h-5 w-5" /></button>
+      <div className="relative flex-1 min-w-0 max-w-md">
         <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate" />
-        <input className="field h-10 pl-9" placeholder="Search leads by name or phone" value={q} onChange={(e) => { setQ(e.target.value); setOpen('search') }} aria-label="Search leads" />
+        <input className="field h-10 w-full min-w-0 pl-9" placeholder="Search leads by name or phone" value={q} onChange={(e) => { setQ(e.target.value); setOpen('search') }} aria-label="Search leads" />
         {open === 'search' && hits.length > 0 && (
           <ul className="absolute mt-1.5 w-full rounded-xl border border-line bg-white py-1.5 shadow-float">
             {hits.map((l) => <li key={l.id}><button onClick={() => { nav(`/office/leads/${l.id}`); setQ(''); setOpen(null) }} className="w-full text-left px-3.5 py-2 hover:bg-mist"><span className="font-medium">{l.name}</span> <span className="text-sm text-slate">{l.phone}</span></button></li>)}
           </ul>
         )}
       </div>
-      <div className="ml-auto flex items-center gap-1.5">
+      <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
         <div className="relative">
           <button className="btn btn-ghost btn-sm relative" onClick={() => setOpen(open === 'bell' ? null : 'bell')} aria-label={`Notifications, ${unread} unread`} aria-expanded={open === 'bell'}>
             <Bell className="h-5 w-5" />

@@ -13,6 +13,7 @@ import { EnquiryForm } from '../../components/Forms'
 import Calculator from '../../components/Calculator'
 import { useStore } from '../../store/useStore'
 import { priceLabel, pkr } from '../../lib/format'
+import { useCurrency } from '../../context/CurrencyContext'
 import { usePageMeta } from '../../hooks/usePageMeta'
 
 const PageHead = ({ title, text }) => (
@@ -119,7 +120,7 @@ export function Contact() {
       <div className="wrap mt-10 grid gap-10 lg:grid-cols-[1fr_1fr]">
         <div className="card p-6 sm:p-8"><h2 className="text-2xl font-semibold mb-5">Send a message</h2><EnquiryForm source="Website form" /></div>
         <div className="space-y-5">
-          <div className="h-72 overflow-hidden rounded-2xl border border-line">
+          <div className="relative z-0 isolate h-72 overflow-hidden rounded-2xl border border-line">
             <MapContainer center={[29.5, 70.5]} zoom={5} scrollWheelZoom={false} className="h-full w-full">
               <TileLayer attribution='&copy; OpenStreetMap contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
               {offices.map((o) => <Marker key={o.city} position={[o.lat, o.lng]} icon={L.divIcon({ className: '', html: `<span class="price-pin">${o.city}</span>`, iconSize: [0, 0] })} />)}
@@ -143,23 +144,7 @@ export function Contact() {
   )
 }
 
-export function About() {
-  usePageMeta('About EstateSphere', 'A property agency built around honest pricing, fast replies and 3D tours.')
-  return (
-    <>
-      <PageHead title="We would rather you saw the home before you drove across town" text="EstateSphere started in Lahore in 2016 with one idea: buyers and tenants waste too many afternoons on viewings that were never going to work." />
-      <div className="wrap mt-12 grid gap-12 lg:grid-cols-2 items-start">
-        <div className="space-y-5 text-[17px] leading-[1.75] max-w-[62ch]">
-          <p>Today we have offices in Lahore, Karachi and Islamabad and a team of local agents who between them speak Urdu, English, Punjabi, Sindhi and Pashto. We list homes, plots and commercial property for sale and to rent.</p>
-          <p>Most of our featured listings come with a full 3D tour and a floor plan, filmed by our own team. You can walk through every room on your phone, then book a viewing only when you already like what you have seen. Overseas buyers can shortlist from abroad and do the first viewing on a video call.</p>
-          <p>Every enquiry, whether it comes from the website, a phone call or a tour, goes to a named agent and gets an answer within fifteen minutes during office hours. Prices are confirmed with owners, and price changes are shown on each listing.</p>
-        </div>
-        <img src="/media/t-oakwood/photo-living.jpg" alt="Family lounge in one of our listed homes" className="rounded-2xl w-full aspect-[4/3] object-cover" />
-      </div>
-      <div className="wrap mt-16"><Link to="/agents" className="btn btn-primary">Meet the team</Link></div>
-    </>
-  )
-}
+export { default as About } from './About'
 
 export function Faq() {
   usePageMeta('Questions and answers | EstateSphere', 'How 3D tours, viewings, enquiries and listings work at EstateSphere.')
@@ -214,13 +199,14 @@ export function Favourites() {
 }
 
 export function Compare() {
+  const { currency } = useCurrency()
   usePageMeta('Compare properties | EstateSphere', 'Compare up to three properties side by side.')
   const ids = useStore((s) => s.compare)
   const toggle = useStore((s) => s.toggleCompare)
   const list = ids.map(listingById).filter(Boolean)
   const rows = [
-    ['Price', (l) => priceLabel(l)],
-    ['Price per sq ft', (l) => (l.purpose === 'sale' && l.sizeSqft ? pkr(Math.round(l.price / l.sizeSqft), { compact: false }) : '—')],
+    ['Price', (l) => priceLabel(l, currency)],
+    ['Price per sq ft', (l) => (l.purpose === 'sale' && l.sizeSqft ? pkr(Math.round(l.price / l.sizeSqft), { compact: false, currency }) : '—')],
     ['Location', (l) => `${l.area}, ${l.city}`],
     ['Type', (l) => l.type],
     ['Size', (l) => l.sizeLabel],
@@ -339,6 +325,7 @@ export function CalculatorPage() {
 }
 
 export function Guides() {
+  const { currency } = useCurrency()
   usePageMeta('Area guides | EstateSphere', 'Neighbourhood guides for Lahore, Karachi and Islamabad.')
   return (
     <>
@@ -352,7 +339,7 @@ export function Guides() {
                 <img src={a.image} alt="" className="aspect-[4/3] w-full rounded-2xl object-cover" />
                 <p className="mt-4 text-sm text-slate">{a.city}</p>
                 <h2 id={`g-${a.name}`} className="text-3xl font-semibold">{a.name}</h2>
-                <p className="mt-2 text-slate leading-relaxed">{a.blurb} Average asking price {a.avgSale}.</p>
+                <p className="mt-2 text-slate leading-relaxed">{a.blurb} Average asking price {a.avgSalePkr ? pkr(a.avgSalePkr, { currency }) : a.avgSale}.</p>
                 <Link to={`/search?city=${a.city}&q=${encodeURIComponent(a.query.q)}`} className="btn btn-outline btn-sm mt-4">All properties in {a.name}</Link>
               </div>
               {here.length === 0 ? (

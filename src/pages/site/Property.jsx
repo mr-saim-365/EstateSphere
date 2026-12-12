@@ -21,6 +21,7 @@ import FloorPlan from '../../components/FloorPlan'
 import Calculator from '../../components/Calculator'
 import { EnquiryForm, BookingWidget } from '../../components/Forms'
 import { priceLabel, pkr, fmtDate } from '../../lib/format'
+import { useCurrency } from '../../context/CurrencyContext'
 import { usePageMeta } from '../../hooks/usePageMeta'
 
 const AMENITY_ICON = {
@@ -32,6 +33,7 @@ const AMENITY_ICON = {
 const NEARBY_ICON = { school: GraduationCap, hospital: Hospital, shop: ShoppingBag, park: Trees, transport: TrainFront, mosque: Landmark }
 
 export default function Property() {
+  const { currency } = useCurrency()
   const { slug } = useParams()
   const base = listingBySlug(slug)
   const l = useListing(base)
@@ -43,7 +45,7 @@ export default function Property() {
   const requestTour = useStore((s) => s.requestTour)
   const toast = useStore((s) => s.toast)
 
-  usePageMeta(l ? `${l.title}, ${l.area} | ${priceLabel(l)} | EstateSphere` : 'Property not found | EstateSphere', l ? `${l.beds ? `${l.beds} bed ` : ''}${l.type.toLowerCase()} in ${l.area}, ${l.city}. ${l.highlights[0]}.` : '', l?.cover)
+  usePageMeta(l ? `${l.title}, ${l.area} | ${priceLabel(l, currency)} | EstateSphere` : 'Property not found | EstateSphere', l ? `${l.beds ? `${l.beds} bed ` : ''}${l.type.toLowerCase()} in ${l.area}, ${l.city}. ${l.highlights[0]}.` : '', l?.cover)
 
   useEffect(() => { if (l && sp.get('tour') === '1' && l.tourId) setTourOpen(true) }, [slug]) // eslint-disable-line
 
@@ -95,7 +97,7 @@ export default function Property() {
             <p className="mt-2 inline-flex items-center gap-1.5 text-slate"><MapPin className="h-4 w-4 shrink-0" />{l.address}</p>
           </div>
           <div className="flex items-center gap-3 lg:flex-col lg:items-end">
-            <p className="num font-display text-3xl sm:text-4xl font-semibold whitespace-nowrap">{priceLabel(l)}</p>
+            <p className="num font-display text-3xl sm:text-4xl font-semibold whitespace-nowrap">{priceLabel(l, currency)}</p>
             <div className="flex gap-2 ml-auto lg:ml-0">
               <FavButton id={l.id} />
               <button onClick={share} className="grid h-10 w-10 place-items-center rounded-full bg-mist hover:bg-line" aria-label="Share property"><Share2 className="h-5 w-5" /></button>
@@ -220,15 +222,15 @@ export default function Property() {
             <div className="mt-5 grid gap-6 md:grid-cols-2">
               <div className="card p-5">
                 <p className="text-slate">{l.purpose === 'rent' ? 'Monthly rent' : 'Asking price'}</p>
-                <p className="num font-display text-3xl font-semibold">{priceLabel(l)}</p>
-                {l.purpose === 'sale' && l.sizeSqft > 0 && <p className="num text-sm text-slate mt-1">About {pkr(Math.round(l.price / l.sizeSqft), { compact: false })} per sq ft</p>}
+                <p className="num font-display text-3xl font-semibold">{priceLabel(l, currency)}</p>
+                {l.purpose === 'sale' && l.sizeSqft > 0 && <p className="num text-sm text-slate mt-1">About {pkr(Math.round(l.price / l.sizeSqft), { compact: false, currency })} per sq ft</p>}
                 {l.purpose === 'rent' && <p className="text-sm text-slate mt-1">Usually two months’ deposit and one month in advance.</p>}
                 <h3 className="mt-5 font-sans text-base font-semibold tracking-normal">Price history</h3>
                 <ol className="mt-2 space-y-2">
                   {[...l.priceHistory].reverse().map((h, i, arr) => (
                     <li key={h.date} className="flex items-center justify-between text-[15px]">
                       <span className="text-slate">{fmtDate(h.date)}{i === arr.length - 1 ? ', listed' : ''}</span>
-                      <span className="num inline-flex items-center gap-1.5">{i < arr.length - 1 && h.price < arr[i + 1].price && <TrendingDown className="h-4 w-4 text-ok" aria-label="Reduced" />}{l.purpose === 'rent' ? pkr(h.price, { compact: false }) : pkr(h.price)}</span>
+                      <span className="num inline-flex items-center gap-1.5">{i < arr.length - 1 && h.price < arr[i + 1].price && <TrendingDown className="h-4 w-4 text-ok" aria-label="Reduced" />}{l.purpose === 'rent' ? pkr(h.price, { compact: false, currency }) : pkr(h.price, { currency })}</span>
                     </li>
                   ))}
                 </ol>

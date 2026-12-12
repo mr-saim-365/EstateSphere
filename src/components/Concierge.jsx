@@ -7,6 +7,7 @@ import { listings, listingBySlug } from '../data/listings'
 import { agentById } from '../data/agents'
 import { useStore } from '../store/useStore'
 import { priceLabel, fmtDateTime } from '../lib/format'
+import { useCurrency } from '../context/CurrencyContext'
 
 /* AI-S1 Enquiry Concierge. For the demo it is a deterministic, rule-based agent that
    only answers from listing data and hands over to a human on request. */
@@ -69,6 +70,7 @@ function answerAbout(l, t) {
 const PHONE = /(\+?\d[\d\s-]{9,15}\d)/
 
 export default function Concierge() {
+  const { currency } = useCurrency()
   const [open, setOpen] = useState(false)
   const loc = useLocation()
   const nav = useNavigate()
@@ -175,12 +177,12 @@ export default function Concierge() {
   return (
     <>
       {!open && (
-        <button onClick={() => setOpen(true)} className={clsx('fixed right-4 z-40 btn btn-primary shadow-float rounded-full h-12 pl-4 pr-5', ctx ? 'bottom-24 lg:bottom-6' : 'bottom-6')}>
+        <button onClick={() => setOpen(true)} className={clsx('fixed right-4 z-[9999] btn btn-primary shadow-float rounded-full h-12 pl-4 pr-5', ctx ? 'bottom-24 lg:bottom-6' : 'bottom-6')}>
           <MessageCircle className="h-5 w-5" />Ask a question
         </button>
       )}
       {open && (
-        <section className="fixed z-[75] inset-x-0 bottom-0 sm:inset-auto sm:right-4 sm:bottom-4 sm:w-[390px] h-[min(620px,85vh)] flex flex-col rounded-t-2xl sm:rounded-2xl bg-white shadow-float border border-line animate-rise" aria-label="Property assistant">
+        <section className="fixed z-[9999] inset-x-0 bottom-0 sm:inset-auto sm:right-4 sm:bottom-4 sm:w-[390px] h-[min(620px,85vh)] flex flex-col rounded-t-2xl sm:rounded-2xl bg-white shadow-float border border-line animate-rise" aria-label="Property assistant">
           <header className="flex items-center justify-between gap-3 px-4 py-3 border-b border-line">
             <div>
               <p className="font-display font-semibold flex items-center gap-2">EstateSphere assistant <AiLabel /></p>
@@ -201,7 +203,7 @@ export default function Concierge() {
                             <img src={l.cover} alt="" className="h-14 w-16 rounded-lg object-cover" />
                             <span className="min-w-0">
                               <span className="block text-sm font-semibold leading-snug line-clamp-2">{l.title}</span>
-                              <span className="num block text-sm text-slate">{priceLabel(l)}</span>
+                              <span className="num block text-sm text-slate">{priceLabel(l, currency)}</span>
                               {l.tourId && <span className="inline-flex items-center gap-1 text-xs text-brass-dark font-semibold"><Icon360 className="h-3.5 w-3.5" />3D tour</span>}
                             </span>
                           </Link>

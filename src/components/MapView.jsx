@@ -2,15 +2,15 @@ import { useEffect, useMemo, useState } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
 import { Link } from 'react-router-dom'
-import { pkr, priceLabel } from '../lib/format'
-
-const shortPrice = (l) => (l.purpose === 'rent' ? `${pkr(l.price).replace('PKR ', '')}/mo` : pkr(l.price).replace('PKR ', '').replace(' crore', ' Cr').replace(' lakh', ' L'))
+import { mapPinPrice, priceLabel } from '../lib/format'
+import { useCurrency } from '../context/CurrencyContext'
 
 function pinIcon(label, active) {
   return L.divIcon({ className: '', html: `<span class="price-pin ${active ? 'active' : ''}">${label}</span>`, iconSize: [0, 0] })
 }
 
 function Clusters({ items, activeId, onHover }) {
+  const { currency } = useCurrency()
   const map = useMap()
   const [zoom, setZoom] = useState(map.getZoom())
   useMapEvents({ zoomend: () => setZoom(map.getZoom()) })
@@ -36,12 +36,12 @@ function Clusters({ items, activeId, onHover }) {
     }
     const l = g.items[0]
     return (
-      <Marker key={l.id} position={[l.lat, l.lng]} icon={pinIcon(shortPrice(l), l.id === activeId)}
+      <Marker key={l.id} position={[l.lat, l.lng]} icon={pinIcon(mapPinPrice(l, currency), l.id === activeId)}
         eventHandlers={{ mouseover: () => onHover?.(l.id), mouseout: () => onHover?.(null) }} keyboard>
         <Popup closeButton={false} offset={[0, -24]}>
           <Link to={`/property/${l.slug}`} className="block w-52 text-ink no-underline">
             <img src={l.cover} alt="" className="h-28 w-full rounded-md object-cover" />
-            <span className="num mt-2 block font-semibold">{priceLabel(l)}</span>
+            <span className="num mt-2 block font-semibold">{priceLabel(l, currency)}</span>
             <span className="block text-[13px] leading-snug">{l.title}</span>
           </Link>
         </Popup>
@@ -68,7 +68,7 @@ function AreaWatcher({ onMoved }) {
 export default function MapView({ items, activeId, onHover, onSearchArea, className, fitKey }) {
   const [moved, setMoved] = useState(null)
   return (
-    <div className={`relative overflow-hidden rounded-2xl border border-line ${className}`}>
+    <div className={`relative z-0 isolate overflow-hidden rounded-2xl border border-line ${className}`}>
       <MapContainer center={[31.0, 71.5]} zoom={5} scrollWheelZoom className="h-full w-full" attributionControl>
         <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
         <FitBounds items={items} fitKey={fitKey} />
